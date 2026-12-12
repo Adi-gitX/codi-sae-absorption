@@ -1,0 +1,44 @@
+/workspace/frontier-ai-paper/phase4/fast_sae.py:26: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:916.)
+  a_s = torch.sparse_coo_tensor(idx[[1, 0]], torch.ones(idx.shape[1]), (a.shape[1], B))
+{
+ "R_syn": {
+  "CoDI": 0.6985787868499755,
+  "OrtSAE": 1.1611575365066529,
+  "C2R": 9.255339431762696
+ },
+ "lam_syn": {
+  "CoDI": 1.0,
+  "OrtSAE": 5.0,
+  "C2R": 0.3
+ },
+ "R_real": {
+  "CoDI": 0.003973339777439832,
+  "OrtSAE": 0.0014390029944479465,
+  "C2R": 0.06380119025707245
+ },
+ "centre": {
+  "CoDI": 175.81652362489254,
+  "OrtSAE": 4034.5904108146583,
+  "C2R": 43.51959294710836
+ },
+ "grids": {
+  "CoDI": [
+   53.0,
+   180.0,
+   530.0,
+   1800.0
+  ],
+  "OrtSAE": [
+   1200.0,
+   4000.0,
+   12000.0,
+   40000.0
+  ],
+  "C2R": [
+   13.0,
+   44.0,
+   130.0,
+   440.00000000000006
+  ]
+ }
+}
