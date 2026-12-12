@@ -1,0 +1,156 @@
+\begin{thebibliography}{19}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Biderman et~al.(2023)Biderman, Schoelkopf, Anthony, Bradley, O'Brien,
+  Hallahan, Khan, Purohit, Prashanth, Raff, Skowron, Sutawika, and van~der
+  Wal]{biderman2023pythia}
+Stella Biderman, Hailey Schoelkopf, Quentin Anthony, Herbie Bradley, Kyle
+  O'Brien, Eric Hallahan, Mohammad~Aflah Khan, Shivanshu Purohit, USVSN~Sai
+  Prashanth, Edward Raff, Aviya Skowron, Lintang Sutawika, and Oskar van~der
+  Wal.
+\newblock Pythia: A suite for analyzing large language models across training
+  and scaling.
+\newblock In \emph{International Conference on Machine Learning}, 2023.
+
+\bibitem[Bricken et~al.(2023)Bricken, Templeton, Batson, Chen, Jermyn, Conerly,
+  Turner, Anil, Denison, Askell, et~al.]{bricken2023monosemanticity}
+Trenton Bricken, Adly Templeton, Joshua Batson, Brian Chen, Adam Jermyn, Tom
+  Conerly, Nick Turner, Cem Anil, Carson Denison, Amanda Askell, et~al.
+\newblock Towards monosemanticity: Decomposing language models with dictionary
+  learning.
+\newblock Transformer Circuits Thread,
+  \url{https://transformer-circuits.pub/2023/monosemantic-features}, 2023.
+
+\bibitem[Bussmann et~al.(2024)Bussmann, Leask, and
+  Nanda]{bussmann2024batchtopk}
+Bart Bussmann, Patrick Leask, and Neel Nanda.
+\newblock {BatchTopK} sparse autoencoders.
+\newblock \emph{arXiv preprint arXiv:2412.06410}, 2024.
+
+\bibitem[Bussmann et~al.(2025)Bussmann, Nabeshima, Karvonen, and
+  Nanda]{bussmann2025matryoshka}
+Bart Bussmann, Noa Nabeshima, Adam Karvonen, and Neel Nanda.
+\newblock Learning multi-level features with {Matryoshka} sparse autoencoders.
+\newblock \emph{arXiv preprint arXiv:2503.17547}, 2025.
+
+\bibitem[Chanin et~al.(2025{\natexlab{a}})Chanin, Dulka, and
+  Garriga-Alonso]{chanin2025hedging}
+David Chanin, Tom{\'a}{\v{s}} Dulka, and Adri{\`a} Garriga-Alonso.
+\newblock Feature hedging: Correlated features break narrow sparse
+  autoencoders.
+\newblock \emph{arXiv preprint arXiv:2505.11756}, 2025{\natexlab{a}}.
+
+\bibitem[Chanin et~al.(2025{\natexlab{b}})Chanin, Wilken-Smith, Dulka,
+  Bhatnagar, Golechha, and Bloom]{chanin2024absorption}
+David Chanin, James Wilken-Smith, Tom{\'a}{\v{s}} Dulka, Hardik Bhatnagar,
+  Satvik Golechha, and Joseph Bloom.
+\newblock A is for absorption: Studying feature splitting and absorption in
+  sparse autoencoders.
+\newblock \emph{Advances in Neural Information Processing Systems (NeurIPS)
+  2025; arXiv:2409.14507}, 2025{\natexlab{b}}.
+
+\bibitem[Cunningham et~al.(2023)Cunningham, Ewart, Riggs, Huben, and
+  Sharkey]{cunningham2023sparse}
+Hoagy Cunningham, Aidan Ewart, Logan Riggs, Robert Huben, and Lee Sharkey.
+\newblock Sparse autoencoders find highly interpretable features in language
+  models.
+\newblock \emph{arXiv preprint arXiv:2309.08600}, 2023.
+
+\bibitem[Elhage et~al.(2022)Elhage, Hume, Olsson, Schiefer, Henighan, Kravec,
+  Hatfield-Dodds, Lasenby, Drain, Chen, Grosse, McCandlish, Kaplan, Amodei,
+  Wattenberg, and Olah]{elhage2022toy}
+Nelson Elhage, Tristan Hume, Catherine Olsson, Nicholas Schiefer, Tom Henighan,
+  Shauna Kravec, Zac Hatfield-Dodds, Robert Lasenby, Dawn Drain, Carol Chen,
+  Roger Grosse, Sam McCandlish, Jared Kaplan, Dario Amodei, Martin Wattenberg,
+  and Christopher Olah.
+\newblock Toy models of superposition.
+\newblock \emph{arXiv preprint arXiv:2209.10652}, 2022.
+
+\bibitem[Gao et~al.(2020)Gao, Biderman, Black, Golding, Hoppe, Foster, Phang,
+  He, Thite, Nabeshima, Presser, and Leahy]{gao2020pile}
+Leo Gao, Stella Biderman, Sid Black, Laurence Golding, Travis Hoppe, Charles
+  Foster, Jason Phang, Horace He, Anish Thite, Noa Nabeshima, Shawn Presser,
+  and Connor Leahy.
+\newblock The {P}ile: An 800{GB} dataset of diverse text for language modeling.
+\newblock \emph{arXiv preprint arXiv:2101.00027}, 2020.
+
+\bibitem[Gao et~al.(2024)Gao, Dupr{\'e}~la Tour, Tillman, Goh, Troll, Radford,
+  Sutskever, Leike, and Wu]{gao2024scaling}
+Leo Gao, Tom Dupr{\'e}~la Tour, Henk Tillman, Gabriel Goh, Rajan Troll, Alec
+  Radford, Ilya Sutskever, Jan Leike, and Jeffrey Wu.
+\newblock Scaling and evaluating sparse autoencoders.
+\newblock \emph{arXiv preprint arXiv:2406.04093}, 2024.
+
+\bibitem[Jin et~al.(2026)Jin, Wang, Ren, Xie, and Lian]{jin2026c2r}
+Haoran Jin, Xiting Wang, Shijie Ren, Hong Xie, and Defu Lian.
+\newblock {C$^{2}$R}: Cross-sample consistency regularization mitigates feature
+  splitting and absorption in sparse autoencoders.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2026.
+\newblock arXiv:2606.30609.
+
+\bibitem[Karvonen et~al.(2025)Karvonen, Rager, Lin, Tigges, Bloom, Chanin, Lau,
+  Farrell, McDougall, Ayonrinde, Till, Wearden, Conmy, Marks, and
+  Nanda]{karvonen2025saebench}
+Adam Karvonen, Can Rager, Johnny Lin, Curt Tigges, Joseph Bloom, David Chanin,
+  Yeu-Tong Lau, Eoin Farrell, Callum McDougall, Kola Ayonrinde, Demian Till,
+  Matthew Wearden, Arthur Conmy, Samuel Marks, and Neel Nanda.
+\newblock {SAEBench}: A comprehensive benchmark for sparse autoencoders in
+  language model interpretability.
+\newblock \emph{International Conference on Machine Learning (ICML) 2025;
+  arXiv:2503.09532}, 2025.
+
+\bibitem[Kingma and Ba(2015)]{kingma2015adam}
+Diederik~P. Kingma and Jimmy Ba.
+\newblock Adam: A method for stochastic optimization.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2015.
+\newblock arXiv:1412.6980.
+
+\bibitem[Korznikov et~al.(2025)Korznikov, Galichin, Dontsov, Rogov, Tutubalina,
+  and Oseledets]{korznikov2025ortsae}
+Anton Korznikov, Andrey Galichin, Alexey Dontsov, Oleg Rogov, Elena Tutubalina,
+  and Ivan Oseledets.
+\newblock {OrtSAE}: Orthogonal sparse autoencoders uncover atomic features.
+\newblock \emph{arXiv preprint arXiv:2509.22033}, 2025.
+
+\bibitem[Leask et~al.(2025)Leask, Bussmann, Pearce, Bloom, Tigges, Al~Moubayed,
+  Sharkey, and Nanda]{leask2025canonical}
+Patrick Leask, Bart Bussmann, Michael Pearce, Joseph Bloom, Curt Tigges, Noura
+  Al~Moubayed, Lee Sharkey, and Neel Nanda.
+\newblock Sparse autoencoders do not find canonical units of analysis.
+\newblock \emph{International Conference on Learning Representations (ICLR)
+  2025; arXiv:2502.04878}, 2025.
+
+\bibitem[Paulo and Belrose(2025)]{paulo2025same}
+Gon{\c{c}}alo Paulo and Nora Belrose.
+\newblock Sparse autoencoders trained on the same data learn different
+  features.
+\newblock \emph{arXiv preprint arXiv:2501.16615}, 2025.
+
+\bibitem[Rajamanoharan et~al.(2024)Rajamanoharan, Lieberum, Sonnerat, Conmy,
+  Varma, Kram{\'a}r, and Nanda]{rajamanoharan2024jumprelu}
+Senthooran Rajamanoharan, Tom Lieberum, Nicolas Sonnerat, Arthur Conmy, Vikrant
+  Varma, J{\'a}nos Kram{\'a}r, and Neel Nanda.
+\newblock Jumping ahead: Improving reconstruction fidelity with {JumpReLU}
+  sparse autoencoders.
+\newblock \emph{arXiv preprint arXiv:2407.14435}, 2024.
+
+\bibitem[Sharkey et~al.(2025)Sharkey, Chughtai, Batson, Lindsey, Wu, Bushnaq,
+  Goldowsky-Dill, Heimersheim, Ortega, Bloom, et~al.]{sharkey2025open}
+Lee Sharkey, Bilal Chughtai, Joshua Batson, Jack Lindsey, Jeff Wu, Lucius
+  Bushnaq, Nicholas Goldowsky-Dill, Stefan Heimersheim, Alejandro Ortega,
+  Joseph Bloom, et~al.
+\newblock Open problems in mechanistic interpretability.
+\newblock \emph{arXiv preprint arXiv:2501.16496}, 2025.
+
+\bibitem[Suvorikova et~al.(2026)Suvorikova, Latypov, Trukhan, and
+  Dorn]{suvorikova2026same}
+Alexandra Suvorikova, Ilgam Latypov, Anton Trukhan, and Yuriy Dorn.
+\newblock When are two {SAE} latents the same feature?
+\newblock \emph{arXiv preprint arXiv:2611.05655}, 2026.
+
+\end{thebibliography}
