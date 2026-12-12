@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Paired $t$-tests (CoDI minus baseline, 5 paired seeds, two-sided). Negative $\Delta$ is better for FVU and absorption, positive for MMCS.}
+\label{tab:stats}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Baseline & $\Delta$FVU & $p$ & $\Delta$Absorp. & $p$ & $\Delta$MMCS & $p$ \\
+\midrule
+TopK & -0.011 & 0.0003 & -0.506 & $<10^{-4}$ & +0.002 & 0.7029 \\
+BatchTopK & +0.005 & 0.0021 & -0.154 & 0.0023 & -0.001 & 0.6516 \\
+Matryoshka (BatchTopK) & -0.021 & $<10^{-4}$ & +0.036 & 0.0263 & +0.003 & 0.3572 \\
+Uniform orthogonality & -0.004 & 0.0042 & -0.054 & $<10^{-4}$ & +0.006 & 0.0836 \\
+C$^2$R (our re-impl.) & -0.004 & 0.0236 & -0.012 & 0.3031 & -0.004 & 0.3873 \\
+ExDI (exclusivity-weighted) & -0.005 & 0.0066 & -0.104 & 0.0001 & +0.012 & 0.0115 \\
+\bottomrule
+\end{tabular}}
+\end{table}

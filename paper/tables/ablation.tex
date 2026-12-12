@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Ablations (5 seeds). ExDI reverses CoDI's weighting ($w_{ij}=1-r_{ij}$; $\lambda=0.1$); Matryoshka + CoDI uses $\lambda=0.3$.}
+\label{tab:ablation}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Method & FVU $\downarrow$ & $L_0$ & Absorp. $\downarrow$ & Contam. $\downarrow$ & MMCS $\uparrow$ & Indep. MMCS $\uparrow$ & Dead $\downarrow$ \\
+\midrule
+BatchTopK & \textbf{0.065 $\pm$ 0.003} & 5.00 $\pm$ 0.03 & 0.207 $\pm$ 0.030 & 0.516 $\pm$ 0.046 & 0.891 $\pm$ 0.013 & 0.994 $\pm$ 0.004 & 0.050 $\pm$ 0.010 \\
+\textbf{CoDI (ours)} & 0.070 $\pm$ 0.003 & 5.00 $\pm$ 0.02 & 0.053 $\pm$ 0.024 & 0.405 $\pm$ 0.040 & 0.890 $\pm$ 0.010 & 0.988 $\pm$ 0.003 & 0.103 $\pm$ 0.015 \\
+ExDI (exclusivity-weighted) & 0.075 $\pm$ 0.003 & 5.00 $\pm$ 0.03 & 0.157 $\pm$ 0.027 & 0.473 $\pm$ 0.031 & 0.878 $\pm$ 0.007 & 0.982 $\pm$ 0.006 & 0.139 $\pm$ 0.015 \\
+CoDI on per-sample TopK & 0.087 $\pm$ 0.002 & 4.76 $\pm$ 0.04 & 0.384 $\pm$ 0.035 & 0.551 $\pm$ 0.032 & \textbf{0.901 $\pm$ 0.008} & \textbf{0.998 $\pm$ 0.000} & 0.048 $\pm$ 0.007 \\
+Matryoshka (BatchTopK) & 0.091 $\pm$ 0.003 & 5.00 $\pm$ 0.02 & 0.017 $\pm$ 0.007 & \textbf{0.125 $\pm$ 0.035} & 0.887 $\pm$ 0.007 & 0.937 $\pm$ 0.010 & \textbf{0.025 $\pm$ 0.009} \\
+Matryoshka + CoDI & 0.115 $\pm$ 0.008 & 5.00 $\pm$ 0.02 & \textbf{0.016 $\pm$ 0.004} & 0.199 $\pm$ 0.037 & 0.842 $\pm$ 0.016 & 0.917 $\pm$ 0.015 & 0.058 $\pm$ 0.035 \\
+\bottomrule
+\end{tabular}}
+\end{table}
