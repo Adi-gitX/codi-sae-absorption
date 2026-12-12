@@ -14,7 +14,7 @@ Written 12 Dec 2026 against `paper/main.tex`, `results/v2_summary.json` (after t
 - OrtSAE and C²R are re-implementations at m = 128, far below their published scale. The Limitations section says so.
 
 ## R3: Robustness and generality (score 4/10, weak reject on significance; accept on honesty)
-- **FIXED (genuine flaw).** The old text said CoDI's advantage over both decisive controls "keeps its sign in every condition". In the P(c|p) = 0.6 condition, CoDI minus UniDI-m = -0.000 [-0.002, +0.001], so the CI includes zero. The text now says the shuffled-control result holds everywhere, while the magnitude-control gap disappears when children are rarer and baseline absorption is low (0.045).
+- **FIXED (genuine flaw).** The old text said CoDI's advantage over both decisive controls "keeps its sign in every condition". In the P(c|p) = 0.6 condition, CoDI minus UniDI-m = 0.000 [-0.002, +0.001], so the CI includes zero. The text now says the shuffled-control result holds everywhere, while the magnitude-control gap disappears when children are rarer and baseline absorption is low (0.045).
 - *(Superseded by R7.)* The causal study is synthetic (d = 64, N = m = 128). The real-model test has now been run (Phase 4, Pythia-160M) and failed its pre-registered gate; see R7. **This remains the main risk of rejection.**
 
 ## R4: Implementation audit (score 6/10)
@@ -26,9 +26,11 @@ Written 12 Dec 2026 against `paper/main.tex`, `results/v2_summary.json` (after t
 - *Suggestion:* add the recent work on hierarchical or nested SAE losses. Optional.
 
 ## R6: Presentation and formatting (score 7/10)
-- The paper uses the official `neurips_2025.sty`. After adding §5.5 the main body ends on page 9 (limit 9, no slack left), followed by references, the appendix and the NeurIPS checklist (18 pages in total).
+- The preprint uses the official `neurips_2025.sty` in `[preprint]` mode; the TMLR copy uses the official `tmlr.sty`. Final audit state (ADI-10/ADI-11): both PDFs are **12 pages** (main body pp. 1–9, references pp. 9–10, appendices pp. 11–12). The NeurIPS checklist and its copied guideline text were removed from the preprint (`checklist.tex` is kept in the repository only for a future NeurIPS submission). 0 LaTeX/BibTeX errors, 0 undefined references, 0 overfull boxes.
+- **FIXED (ADI-11 polish).** Figures 1–4 regenerated from the same JSON results with publication-size fonts (9 pt labels, 8 pt ticks at the 5.5 in text width; Fig. 4 redrawn at text width instead of being scaled down from 7 in, legend moved below the panels), compact arm names (UniDI-m, ExDI-m, Shuffled-gm, Freq-only) and no overlapping text. Table 3 no longer prints a signed zero (`-0.000` → `0.000`; the generator now prints any value that rounds to zero unsigned). No number changed.
+- **FIXED (novelty overlap, ADI-11).** §2 now states the C²R/CoDI distinction explicitly: C²R weights a nearest-neighbour pair by the *sum of per-latent* activation norms (large whenever either latent is active), CoDI weights every pair by the *joint* co-firing rate r_ij (non-zero only when both fire together).
 - **FIXED.** The Fig. 2(a,c) legends overlapped the curves and the y-tick labels, the Fig. 3(a) x-labels collided, and the Fig. 3(b) legend covered data points. The figures were regenerated and checked at 130 dpi.
-- **Submission blocker (user action):** the build uses `[preprint]`, which is non-anonymous. A double-blind NeurIPS submission must switch to `\usepackage{neurips_2025}` (no option) and remove the author block. A comment at the top of `main.tex` explains how.
+- **Anonymity (resolved for TMLR).** The arXiv preprint is intentionally non-anonymous (`[preprint]`, live GitHub URL on page 1). The double-blind TMLR copy (`tmlr_submission/`) shows "Anonymous authors" and contains no name, affiliation or repository URL in either the PDF or the LaTeX source. A double-blind NeurIPS submission would still need `\usepackage{neurips_2025}` without the `[preprint]` option.
 
 ## R7: Real-LM transfer, Phase 4 (added 12 Dec 2026 after the Pythia-160M run; score 4/10 for main track)
 Checked against `results/phase4_pythia_summary.json`, `phase4/PROTOCOL.md` and §5.5 / Table 4 / Fig. 4.

@@ -1,4 +1,4 @@
-\begin{thebibliography}{19}
+\begin{thebibliography}{21}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -14,7 +14,7 @@ Stella Biderman, Hailey Schoelkopf, Quentin Anthony, Herbie Bradley, Kyle
   Wal.
 \newblock Pythia: A suite for analyzing large language models across training
   and scaling.
-\newblock In \emph{International Conference on Machine Learning}, 2023.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2023.
 
 \bibitem[Bricken et~al.(2023)Bricken, Templeton, Batson, Chen, Jermyn, Conerly,
   Turner, Anil, Denison, Askell, et~al.]{bricken2023monosemanticity}
@@ -37,6 +37,13 @@ Bart Bussmann, Noa Nabeshima, Adam Karvonen, and Neel Nanda.
 \newblock Learning multi-level features with {Matryoshka} sparse autoencoders.
 \newblock \emph{arXiv preprint arXiv:2503.17547}, 2025.
 
+\bibitem[Chanin and Till(2024)]{chanin2024broken}
+David Chanin and Demian Till.
+\newblock Broken latents: Studying {SAEs} and feature co-occurrence in toy
+  models.
+\newblock LessWrong, \url{https://www.lesswrong.com/posts/XHpta8X85TzugNNn2},
+  2024.
+
 \bibitem[Chanin et~al.(2025{\natexlab{a}})Chanin, Dulka, and
   Garriga-Alonso]{chanin2025hedging}
 David Chanin, Tom{\'a}{\v{s}} Dulka, and Adri{\`a} Garriga-Alonso.
@@ -50,15 +57,26 @@ David Chanin, James Wilken-Smith, Tom{\'a}{\v{s}} Dulka, Hardik Bhatnagar,
   Satvik Golechha, and Joseph Bloom.
 \newblock A is for absorption: Studying feature splitting and absorption in
   sparse autoencoders.
-\newblock \emph{Advances in Neural Information Processing Systems (NeurIPS)
-  2025; arXiv:2409.14507}, 2025{\natexlab{b}}.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2025{\natexlab{b}}.
+\newblock arXiv:2409.14507.
 
-\bibitem[Cunningham et~al.(2023)Cunningham, Ewart, Riggs, Huben, and
+\bibitem[Clarke et~al.(2024)Clarke, Bhatnagar, and
+  Bloom]{clarke2024cooccurrence}
+Matthew~A. Clarke, Hardik Bhatnagar, and Joseph Bloom.
+\newblock Compositionality and ambiguity: Latent co-occurrence and
+  interpretable subspaces.
+\newblock LessWrong, \url{https://www.lesswrong.com/posts/WNoqEivcCSg8gJe5h},
+  2024.
+
+\bibitem[Cunningham et~al.(2024)Cunningham, Ewart, Riggs, Huben, and
   Sharkey]{cunningham2023sparse}
 Hoagy Cunningham, Aidan Ewart, Logan Riggs, Robert Huben, and Lee Sharkey.
 \newblock Sparse autoencoders find highly interpretable features in language
   models.
-\newblock \emph{arXiv preprint arXiv:2309.08600}, 2023.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+\newblock arXiv:2309.08600.
 
 \bibitem[Elhage et~al.(2022)Elhage, Hume, Olsson, Schiefer, Henighan, Kravec,
   Hatfield-Dodds, Lasenby, Drain, Chen, Grosse, McCandlish, Kaplan, Amodei,
@@ -83,7 +101,9 @@ Leo Gao, Stella Biderman, Sid Black, Laurence Golding, Travis Hoppe, Charles
 Leo Gao, Tom Dupr{\'e}~la Tour, Henk Tillman, Gabriel Goh, Rajan Troll, Alec
   Radford, Ilya Sutskever, Jan Leike, and Jeffrey Wu.
 \newblock Scaling and evaluating sparse autoencoders.
-\newblock \emph{arXiv preprint arXiv:2406.04093}, 2024.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+\newblock arXiv:2406.04093.
 
 \bibitem[Jin et~al.(2026)Jin, Wang, Ren, Xie, and Lian]{jin2026c2r}
 Haoran Jin, Xiting Wang, Shijie Ren, Hong Xie, and Defu Lian.
@@ -100,8 +120,8 @@ Adam Karvonen, Can Rager, Johnny Lin, Curt Tigges, Joseph Bloom, David Chanin,
   Matthew Wearden, Arthur Conmy, Samuel Marks, and Neel Nanda.
 \newblock {SAEBench}: A comprehensive benchmark for sparse autoencoders in
   language model interpretability.
-\newblock \emph{International Conference on Machine Learning (ICML) 2025;
-  arXiv:2503.09532}, 2025.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2025.
+\newblock arXiv:2503.09532.
 
 \bibitem[Kingma and Ba(2015)]{kingma2015adam}
 Diederik~P. Kingma and Jimmy Ba.
@@ -122,8 +142,9 @@ Anton Korznikov, Andrey Galichin, Alexey Dontsov, Oleg Rogov, Elena Tutubalina,
 Patrick Leask, Bart Bussmann, Michael Pearce, Joseph Bloom, Curt Tigges, Noura
   Al~Moubayed, Lee Sharkey, and Neel Nanda.
 \newblock Sparse autoencoders do not find canonical units of analysis.
-\newblock \emph{International Conference on Learning Representations (ICLR)
-  2025; arXiv:2502.04878}, 2025.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+\newblock arXiv:2502.04878.
 
 \bibitem[Paulo and Belrose(2025)]{paulo2025same}
 Gon{\c{c}}alo Paulo and Nora Belrose.

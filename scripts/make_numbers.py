@@ -24,6 +24,9 @@ def pfmt(p):
 
 
 def sgn(v, d=3):
+    # Values that round to zero at d decimals are printed unsigned (avoids "-0.000"/"+0.000").
+    if abs(v) < 0.5 * 10 ** (-d):
+        return D + f"{0.0:.{d}f}" + D
     return D + f"{v:+.{d}f}" + D
 
 
@@ -239,13 +242,13 @@ means = T["means"]
 for meth in ["CoDI", "UniDI", "ExDI", "OrtSAE", "C2R"]:
     ks = sorted([k for k in means if k.startswith(meth + "@")], key=lambda k: float(k.split("@")[1]))
     cells = "; ".join(f"{float(k.split('@')[1]):g}: {means[k]['absorption']:.3f}/{means[k]['fvu']:.3f}" + (D + "^\\star" + D if float(k.split('@')[1]) == sel[meth] else "") for k in ks)
-    rows.append(meth.replace("C2R", "C" + D + "^2" + D + "R") + " & \\parbox[t]{0.8\\linewidth}{\\raggedright " + cells + "}\\\\[2pt]")
-tab = r"""\begin{table}[h]
+    rows.append(meth.replace("C2R", "C" + D + "^2" + D + "R") + " & " + cells + "\\\\[2pt]")
+tab = r"""\begin{table}[t]
 \centering
 \caption{Validation-seed (100--104) selection. Entries are $\lambda$: absorption / FVU (means over 5 seeds); $^\star$: selected (lowest absorption subject to FVU $\le 1.25\times$ the BatchTopK validation FVU, i.e.\ $\le """ + f"{1.25 * T['val_btk_fvu']:.4f}" + r"""$).}
 \label{tab:tuning}
 \small
-\begin{tabular}{ll}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.84\linewidth}@{}}
 \toprule
 Method & $\lambda$: absorption / FVU\\
 \midrule

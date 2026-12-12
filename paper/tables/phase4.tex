@@ -1,12 +1,12 @@
 \begin{table}[t]
 \centering
-\caption{Phase~4: Pythia-160M-deduped, layer~8 residual stream, SAEBench first-letter absorption ($m=2048$, $k=32$, 5 test seeds; mean and 95\% bootstrap CI). $\Delta$: paired \codi{} minus arm with paired bootstrap 95\% CI; \emph{lower}: seeds on which \codi{} is lower; Holm $p$: two-sided Wilcoxon, Holm-adjusted within the four Gate-2 controls or within the three reference arms (with $n=5$ the smallest attainable unadjusted $p$ is 0.0625).}
+\caption{Pythia-160M-deduped, layer~8 residual stream, SAEBench first-letter absorption ($m=2048$, $k=32$, 5 test seeds; mean and 95\% bootstrap CI). $\Delta$: paired \codi{} minus arm with paired bootstrap 95\% CI; \emph{lower}: seeds on which \codi{} is lower; Holm $p$: two-sided Wilcoxon, Holm-adjusted within the four Gate-2 controls or within the three reference arms (with $n=5$ the smallest attainable unadjusted $p$ is 0.0625).}
 \label{tab:phase4}
 \setlength{\tabcolsep}{2.6pt}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lrcccrrcrr}
 \toprule
-Arm & $\lambda$ & Absorption & FVU & CE rec. & $L_0$ & Dead & $\Delta$ abs. & lower & Holm $p$ \\
+Arm & $\lambda$ & Absorption & FVU & CE rec. & $L_0$ & Dead & $\Delta$ abs.\ [95\% CI] & lower & Holm $p$ \\
 \midrule
 BatchTopK & 0 & 0.047 {\scriptsize[0.025, 0.070]} & 0.0720 {\scriptsize[0.0718, 0.0722]} & 0.919 {\scriptsize[0.912, 0.925]} & 33.5 & 0.000 & $-$0.014 {\scriptsize[$-$0.039, +0.011]} & 4/5 & 0.625 \\
 CoDI & 530 & 0.033 {\scriptsize[0.020, 0.047]} & 0.0819 {\scriptsize[0.0817, 0.0821]} & 0.903 {\scriptsize[0.902, 0.905]} & 33.1 & 0.016 & -- & -- & -- \\
