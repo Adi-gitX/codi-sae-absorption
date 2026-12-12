@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this code or the results, please cite the paper."
+title: "Which Decoder Pairs Should Be Orthogonal? Co-Firing Pair Identity and Feature Absorption in Sparse Autoencoders"
+authors:
+  - family-names: Kammati
+    given-names: Adithya
+license: MIT
+date-released: 2026-12-12

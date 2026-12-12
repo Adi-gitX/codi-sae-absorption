@@ -1,0 +1,10 @@
+# Versions match the environment the reported results were produced in (CPU-only, Python 3.13).
+torch==2.15.0
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+matplotlib==3.11.2
+pytest==9.2.0
+# Phase 4 (Pythia-160M) only:
+transformers==5.27.1
+datasets==5.2.0
