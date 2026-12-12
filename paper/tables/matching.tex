@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{Feature-matching audit (30 seeds). Absorption when ground-truth features are matched to latents by maximal decoder cosine (default), a one-to-one Hungarian assignment on decoder cosine, or maximal activation correlation. P--C coll.: families (of 12) in which max-cosine matching assigns a parent and one of its children to the same latent. Agreement: \% of the 48 family features whose max-cosine match equals the Hungarian / correlation match.}
+\label{tab:matching}
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{Absorption under matching} & & \multicolumn{2}{c}{Agreement (\%)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){6-7}
+Arm & max-cos & Hungarian & act.-corr. & P--C coll. & Hung. & corr.\\
+\midrule
+BatchTopK (no penalty) & 0.217 & 0.315 & 0.211 & 9.9 & 71 & 95\\
+\textbf{CoDI} ($w=r$) & 0.047 & 0.051 & 0.045 & 9.7 & 72 & 94\\
+UniDI, grad.-matched & 0.070 & 0.084 & 0.069 & 9.7 & 68 & 91\\
+Shuffled pairs, grad.-matched & 0.126 & 0.140 & 0.124 & 10.2 & 68 & 92\\
+Frequency-only, grad.-matched & 0.092 & 0.102 & 0.090 & 10.0 & 66 & 90\\
+ExDI, grad.-matched & 0.153 & 0.306 & 0.088 & 9.7 & 59 & 79\\
+OrtSAE~\citep{korznikov2025ortsae} & 0.064 & 0.071 & 0.062 & 8.9 & 73 & 94\\
+C$^2$R~\citep{jin2026c2r} & 0.067 & 0.073 & 0.066 & 8.7 & 74 & 93\\
+\bottomrule
+\end{tabular}}
+\end{table}
