@@ -1,0 +1,37 @@
+GATE 2: FAIL {'UniDI_matched': False, 'ExDI_matched': False, 'CoDI_shuffled_gm': False, 'CoDI_freq': False} btk False
+BatchTopK          abs 0.0466±0.0292 full 0.0585 fvu 0.0720 ce 0.9194 l0 33.5 dead 0.000 maxcos 0.171 gn 0
+CoDI               abs 0.0328±0.0176 full 0.0600 fvu 0.0819 ce 0.9034 l0 33.1 dead 0.016 maxcos 0.185 gn 1.29
+UniDI_matched      abs 0.0475±0.0142 full 0.0643 fvu 0.0852 ce 0.8974 l0 33.4 dead 0.005 maxcos 0.117 gn 9.41
+ExDI_matched       abs 0.0114±0.0109 full 0.4137 fvu 0.1270 ce 0.5704 l0 32.2 dead 0.331 maxcos 0.772 gn 13
+CoDI_shuffled_gm   abs 0.0452±0.0173 full 0.0619 fvu 0.0857 ce 0.8902 l0 33.4 dead 0.004 maxcos 0.164 gn 9.52
+CoDI_freq          abs 0.0355±0.0105 full 0.1161 fvu 0.1078 ce 0.8025 l0 32.7 dead 0.390 maxcos 0.398 gn 6.37
+OrtSAE             abs 0.0583±0.0329 full 0.0716 fvu 0.0779 ce 0.9139 l0 33.4 dead 0.000 maxcos 0.143 gn 4.11
+C2R                abs 0.0394±0.0237 full 0.0559 fvu 0.0779 ce 0.9083 l0 33.4 dead 0.006 maxcos 0.140 gn 6.55
+  absorption    CoDI-UniDI_matched     d=-0.0147 CI[-0.0355,+0.0061] lower 3/5 pW=0.438 holmW=1 holmT=0.879
+  absorption    CoDI-ExDI_matched      d=+0.0214 CI[+0.0106,+0.0322] lower 0/5 pW=0.0625 holmW=0.25 holmT=0.105
+  absorption    CoDI-CoDI_shuffled_gm  d=-0.0124 CI[-0.0338,+0.0090] lower 3/5 pW=0.438 holmW=1 holmT=0.879
+  absorption    CoDI-CoDI_freq         d=-0.0027 CI[-0.0217,+0.0189] lower 3/5 pW=0.812 holmW=1 holmT=0.879
+  absorption    CoDI-BatchTopK         d=-0.0138 CI[-0.0389,+0.0113] lower 4/5 pW=0.312 holmW=0.625 holmT=0.826
+  absorption    CoDI-OrtSAE            d=-0.0255 CI[-0.0515,-0.0010] lower 4/5 pW=0.188 holmW=0.562 holmT=0.464
+  absorption    CoDI-C2R               d=-0.0066 CI[-0.0270,+0.0145] lower 4/5 pW=0.438 holmW=0.625 holmT=0.826
+  fvu           CoDI-UniDI_matched     d=-0.0033 CI[-0.0036,-0.0030] lower 5/5 pW=0.0625 holmW=0.25 holmT=3.52e-05
+  fvu           CoDI-ExDI_matched      d=-0.0451 CI[-0.0463,-0.0438] lower 5/5 pW=0.0625 holmW=0.25 holmT=1.6e-06
+  fvu           CoDI-CoDI_shuffled_gm  d=-0.0038 CI[-0.0040,-0.0037] lower 5/5 pW=0.0625 holmW=0.25 holmT=3.35e-06
+  fvu           CoDI-CoDI_freq         d=-0.0259 CI[-0.0269,-0.0247] lower 5/5 pW=0.0625 holmW=0.25 holmT=3.79e-06
+  fvu           CoDI-BatchTopK         d=+0.0099 CI[+0.0098,+0.0101] lower 0/5 pW=0.0625 holmW=0.188 holmT=1.74e-07
+  fvu           CoDI-OrtSAE            d=+0.0040 CI[+0.0038,+0.0042] lower 0/5 pW=0.0625 holmW=0.188 holmT=9.97e-06
+  fvu           CoDI-C2R               d=+0.0040 CI[+0.0038,+0.0043] lower 0/5 pW=0.0625 holmW=0.188 holmT=9.97e-06
+  ce_recovered  CoDI-UniDI_matched     d=+0.0060 CI[+0.0027,+0.0092] lower 0/5 pW=0.0625 holmW=0.25 holmT=0.061
+  ce_recovered  CoDI-ExDI_matched      d=+0.3330 CI[+0.3239,+0.3453] lower 0/5 pW=0.0625 holmW=0.25 holmT=2.98e-06
+  ce_recovered  CoDI-CoDI_shuffled_gm  d=+0.0132 CI[+0.0054,+0.0225] lower 0/5 pW=0.0625 holmW=0.25 holmT=0.061
+  ce_recovered  CoDI-CoDI_freq         d=+0.1009 CI[+0.0875,+0.1187] lower 0/5 pW=0.0625 holmW=0.25 holmT=0.000963
+  ce_recovered  CoDI-BatchTopK         d=-0.0160 CI[-0.0211,-0.0096] lower 5/5 pW=0.0625 holmW=0.188 holmT=0.0176
+  ce_recovered  CoDI-OrtSAE            d=-0.0105 CI[-0.0122,-0.0085] lower 5/5 pW=0.0625 holmW=0.188 holmT=0.00165
+  ce_recovered  CoDI-C2R               d=-0.0049 CI[-0.0075,-0.0030] lower 5/5 pW=0.0625 holmW=0.188 holmT=0.0186
+  dead          CoDI-UniDI_matched     d=+0.0108 CI[+0.0090,+0.0130] lower 0/5 pW=0.0625 holmW=0.25 holmT=0.00127
+  dead          CoDI-ExDI_matched      d=-0.3147 CI[-0.3315,-0.2964] lower 5/5 pW=0.0625 holmW=0.25 holmT=2.79e-05
+  dead          CoDI-CoDI_shuffled_gm  d=+0.0119 CI[+0.0092,+0.0146] lower 0/5 pW=0.0625 holmW=0.25 holmT=0.00154
+  dead          CoDI-CoDI_freq         d=-0.3737 CI[-0.4182,-0.3071] lower 5/5 pW=0.0625 holmW=0.25 holmT=0.00107
+  dead          CoDI-BatchTopK         d=+0.0160 CI[+0.0138,+0.0183] lower 0/5 pW=0.0625 holmW=0.188 holmT=0.000801
+  dead          CoDI-OrtSAE            d=+0.0160 CI[+0.0138,+0.0183] lower 0/5 pW=0.0625 holmW=0.188 holmT=0.000801
+  dead          CoDI-C2R               d=+0.0096 CI[+0.0073,+0.0117] lower 0/5 pW=0.0625 holmW=0.188 holmT=0.00171
