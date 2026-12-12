@@ -1,0 +1,28 @@
+# environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# large or regenerable Phase 4 artifacts (activations, probes, HF cache)
+phase4_cache/
+*.pt
+*.npy
+*.npz
+*.safetensors
+
+# LaTeX build by-products (main.pdf and main.bbl are tracked on purpose)
+paper/*.aux
+paper/*.blg
+paper/*.out
+paper/*.log
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# packaged bundles are rebuilt, not tracked
+*.zip
+*.tar.gz
