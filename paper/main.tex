@@ -1,0 +1,193 @@
+\documentclass{article}
+
+% Submission: \usepackage{neurips_2025} (anonymous). Camera-ready: \usepackage[main,final]{neurips_2025}.
+% This build uses the official [preprint] option (non-anonymous, no "submitted to" footer) for arXiv.
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[preprint]{neurips_2025}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts,amsmath,amssymb}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{courier}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{caption}
+\captionsetup{font=small,skip=4pt}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+
+\input{numbers.tex}
+\newcommand{\codi}{CoDI}
+\newcommand{\exdi}{ExDI}
+\newcommand{\unidi}{UniDI}
+\newcommand{\ctr}{C$^2$R}
+
+\title{Which Decoder Pairs Should Be Orthogonal?\\Co-Firing Pair Identity and Feature Absorption in Sparse Autoencoders}
+
+\author{%
+  Adithya Kammati\\
+  Newton School of Technology, Rishihood University\\
+  India\\
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Feature absorption, in which a general sparse-autoencoder (SAE) latent fails to fire because a more specific latent has taken over its direction, undermines SAEs as faithful interpretability tools. Decoder-orthogonality penalties (OrtSAE) and similarity-gated penalties (\ctr{}) reduce absorption, but they act on many latent pairs at once, and it is unknown which pairs carry the effect. We write the uniform pairwise decoder-incoherence penalty as an exact sum of a part weighted by how often two latents fire together (\codi{}) and a complementary exclusive part (\exdi{}), and test causally which pairs matter on a superposition benchmark with ground-truth hierarchical features. Across \nSeeds{} seeds, \codi{} has lower absorption (\AbsCoDI{}) than five controls: the uniform and exclusive penalties rescaled every step to \codi{}'s gradient norm, a control that keeps \codi{}'s weights but randomises which pairs receive them, and a frequency-only control (all Holm-adjusted $p\le\maxHolm$). It also has lower reconstruction error than all five. Mid-training interventions show that \codi{} reverses existing absorption: switching it on halfway lowers absorption from \ivOnPre{} to \ivOnEnd{}, matching training with \codi{} throughout, while switching it off or shuffling its pairs lets absorption return. These conclusions hold under one-to-one and activation-based feature matching, even though the standard maximum-cosine matching assigns a parent and one of its children to the same latent in most families. Against validation-tuned OrtSAE and \ctr{}, \codi{} reaches lower absorption at lower FVU but leaves more dead latents. The causal evidence is synthetic. A transfer test specified before any test seed was run, on the layer-8 residual stream of Pythia-160M with SAEBench first-letter absorption (5 seeds), does not reproduce it: \codi{}'s mean absorption (\pAbsCoDI{}) is below BatchTopK's (\pAbsBTK{}) and below the gradient-matched uniform and shuffled controls, but every paired 95\% CI includes zero, so the pre-specified gate fails, and \codi{} raises FVU from \pFvuBTK{} to \pFvuCoDI{}. The same test exposes a failure mode of the absorption metric: the gradient-matched \exdi{} control has the lowest mean absorption of all arms (\pAbsExM{}) only because its dictionary has collapsed (FVU \pFvuExM{}, dead-latent fraction \pDeadExM{}, full absorption \pFullExM{}), so mean absorption must be read together with reconstruction and full absorption. We release code, raw runs and both protocols.
+\end{abstract}
+
+\section{Introduction}
+Sparse autoencoders (SAEs) decompose neural activations into sparsely active latents and are a central tool of mechanistic interpretability~\citep{cunningham2023sparse,bricken2023monosemanticity,gao2024scaling}. Their use rests on a faithfulness assumption: a latent that represents a concept should fire whenever the concept is present. \emph{Feature absorption}~\citep{chanin2024absorption} breaks it. When a specific feature implies a general one (\emph{short} implies \emph{starts with S}), a sparsity-constrained SAE can fold the general direction into the specific latent, and the general latent then has unpredictable holes. Absorption is a core axis of SAEBench~\citep{karvonen2025saebench} and an open problem of the field~\citep{sharkey2025open}.
+
+Recent remedies differ in mechanism. Matryoshka SAEs~\citep{bussmann2025matryoshka} make nested dictionary prefixes reconstruct on their own. OrtSAE~\citep{korznikov2025ortsae} penalises the largest decoder cosine of every latent. \ctr{}~\citep{jin2026c2r} gates a cross-sample consistency penalty by nearest-neighbour decoder similarity. The orthogonality-based methods push apart \emph{many} pairs of latents, most of which have nothing to do with any hierarchy. This leaves a mechanistic question open: \textbf{which decoder pairs must be pushed apart to reduce absorption, and is it the identity of those pairs, or only the amount of regularisation, that matters?}
+
+We answer it in a controlled setting with ground truth. Our contributions:
+\begin{enumerate}
+\item \textbf{An exact decomposition} (\S\ref{sec:method}). Using running firing statistics, the uniform pairwise incoherence penalty \unidi{} splits exactly into a co-firing-weighted part (\codi) and an exclusive part (\exdi), $\Omega_{\unidi}=\Omega_{\codi}+\Omega_{\exdi}$, in value and gradient.
+\item \textbf{Causal identification} (\S\ref{sec:gate1}). With \nSeeds{} seeds and controls that match \codi's per-step gradient norm, keep its exact weight multiset with shuffled pair identities, or keep only marginal firing rates, we show that \emph{which} pairs are penalised, not how strongly, determines the absorption benefit: \codi{} beats all \gateNpass{} controls, each with a 95\% CI that excludes zero.
+\item \textbf{Dynamics} (\S\ref{sec:dynamics}). Absorption in trained SAEs is mostly \emph{partial}, and \codi{} acts by removing the parent direction from co-firing child latents. Mid-training switches show that \codi{} reverses absorption that already exists, and that its effect lasts only while the penalty is on.
+\item \textbf{A metric audit} (\S\ref{sec:matching}). Maximum-cosine feature matching, the standard choice, collides parents with children in most families. Hungarian and activation-correlation matching change the absolute absorption values but not any of our conclusions.
+\item \textbf{A pre-specified language-model test and an absorption-metric failure mode} (\S\ref{sec:phase4}). On Pythia-160M (layer 8) with SAEBench first-letter absorption, \codi{}'s mean absorption is below BatchTopK's and below three of the four controls, but over 5 seeds no paired CI against BatchTopK or any control excludes zero in \codi's favour, and \codi{} costs reconstruction. The gate fails: the synthetic mechanism is not confirmed at this scale. The same evaluation shows that SAEBench's mean absorption fraction can be driven close to zero by a collapsed dictionary (\exdi-m: absorption \pAbsExM{} at FVU \pFvuExM{} and full absorption \pFullExM{}), so absorption should be reported together with reconstruction and full absorption.
+\end{enumerate}
+We also compare against faithful re-implementations of OrtSAE and \ctr{} and report where \codi{} loses (dead latents). We present \codi{} as a mechanistic finding established under ground-truth control, not as a validated method for language-model SAEs: our one language-model test, run at CPU scale, did not confirm it.
+
+\section{Background and related work}
+\paragraph{SAEs.} Superposition lets networks represent more features than dimensions~\citep{elhage2022toy}; SAEs try to invert it~\citep{cunningham2023sparse,bricken2023monosemanticity}. TopK SAEs fix the per-sample number of active latents~\citep{gao2024scaling}; BatchTopK allocates a $k\cdot B$ budget across a batch and uses a learned threshold at inference~\citep{bussmann2024batchtopk}; JumpReLU uses learned thresholds~\citep{rajamanoharan2024jumprelu}.
+\paragraph{Absorption and related failures.} Chanin et al.~\citep{chanin2024absorption} defined absorption and measured it with first-letter probes. Feature splitting and composition change with dictionary size~\citep{leask2025canonical}; learned features depend on the seed~\citep{paulo2025same}; correlated features cause \emph{hedging} in narrow SAEs~\citep{chanin2025hedging}. How latents of two SAEs should be put in correspondence is itself non-trivial~\citep{suvorikova2026same}, which motivates our matching audit.
+\paragraph{Remedies.} OrtSAE~\citep{korznikov2025ortsae} adds $\frac1K\sum_k\frac{1}{|C_k|}\sum_{i\in C_k}(\max_{j\in C_k,j\ne i}\cos(w_i,w_j))^2$ over random chunks $C_k$. \ctr{}~\citep{jin2026c2r} adds $\frac1m\sum_i \mathrm{ReLU}(\cos(w_i,w_{j^*(i)}))^2(\|Z_{:,i}\|_2+\|Z_{:,j^*(i)}\|_2)$, where $j^*(i)$ is the nearest decoder neighbour and $Z$ the batch of activations. Neither uses firing co-occurrence to choose pairs. \codi's weight is a stop-gradient conditional co-firing rate over all pairs, and our aim is diagnostic: to identify what such penalties must act on.
+
+\section{Method}\label{sec:method}
+\paragraph{SAE and penalty family.} An SAE with $m$ latents computes $f(x)=\sigma(W_e^\top(x-b_d)+b_e)$ and $\hat x=W_d^\top f+b_d$; decoder rows $w_i$ have unit norm and $\sigma$ is BatchTopK. Let $a_i=\mathbb 1[f_i>0]$ under the training-time (batch-level) selection. We keep exponential moving averages (decay $0.99$) of $\pi_i=\mathbb E[a_i]$ and $C_{ij}=\mathbb E[a_ia_j]$, and define the conditional co-firing rate
+\begin{equation}\label{eq:r}
+r_{ij}=\begin{cases}C_{ij}/\min(\pi_i,\pi_j) & \min(\pi_i,\pi_j)>0\\ 0&\text{otherwise,}\end{cases}\qquad r_{ij}\in[0,1],
+\end{equation}
+the probability that the rarer latent of the pair fires together with the other. Because $C_{ij}\le\min(\pi_i,\pi_j)$ holds batch-wise and is preserved by the EMA, no clipping is needed. Because $r$ depends only on binary firing masks, it does not change if activations are rescaled. For stop-gradient weights $\omega_{ij}\in[0,1]$,
+\begin{equation}\label{eq:omega}
+\Omega_\omega(W_d)=\frac1m\sum_{i\ne j}\omega_{ij}\cos^2(w_i,w_j),\qquad
+\Omega_{\unidi}=\Omega_{\mathbf 1},\quad \Omega_{\codi}=\Omega_{r},\quad \Omega_{\exdi}=\Omega_{\mathbf 1-r}.
+\end{equation}
+Since $r_{ij}+(1-r_{ij})=1$,
+\begin{equation}\label{eq:decomp}
+\Omega_{\unidi}=\Omega_{\codi}+\Omega_{\exdi}\quad\text{and}\quad\nabla\Omega_{\unidi}=\nabla\Omega_{\codi}+\nabla\Omega_{\exdi}
+\end{equation}
+at every step (verified to $10^{-12}$ in float64 by a unit test). The training loss is $\mathcal L=\|x-\hat x\|^2+\tfrac1{32}\mathcal L_{\text{AuxK}}+\lambda\,\Omega_\omega$, with $\lambda$ warmed up linearly over 200 steps so that $r$ is estimated before the penalty takes effect. The extra cost is one $m\times m$ Gram matrix and co-occurrence update per step.
+
+\paragraph{Why co-firing pairs?} A naive endpoint analysis suggests the opposite. For a parent $p$ and child $c$, the faithful solution has orthogonal decoders whose latents co-fire ($r=1$), and the fully absorbed solution has a child decoder $\propto g_p+g_c$ that fires \emph{instead of} the parent latent ($r=0$). Only $\exdi$ penalises the absorbed endpoint, and $\codi$ is zero at both. Trained SAEs, however, sit between the endpoints. In BatchTopK, \PartPctBTK{} of parents are \emph{partially} absorbed (absorption strictly between 0.05 and 0.95) and none fully. The matched parent and child latents co-fire ($r=\rpcBTK$), while the child decoder carries a parent component (mean $|\cos(w_{\ell_c},g_p)|=\ContBTK$). In such a state the co-firing weight is large exactly on the contaminated pair, so $\nabla\Omega_{\codi}$ removes the parent component from the child decoder. Reconstruction must then fire the parent latent on child inputs. This account predicts that pair identity matters, which we test causally.
+
+\paragraph{Causal controls.} All controls use \codi's $\lambda$ and the same warm-up. Weights are always stop-gradient.
+\emph{Gradient-norm matched} (\unidi-m, \exdi-m): at every step the penalty is rescaled by $\|\nabla_{W_d}\Omega_{\codi}\|/\|\nabla_{W_d}\Omega_{\omega}\|$ computed on the current model, so its decoder-gradient norm equals \codi's.
+\emph{Shuffled pairs}: the upper-triangular entries of $r$ are randomly permuted every step, which keeps the exact multiset of weights but randomises pair identity. A second version is also gradient-norm matched.
+\emph{Frequency-only}: $\omega_{ij}=\pi_i\pi_j/\min(\pi_i,\pi_j)$, the value $r_{ij}$ would take if latents fired independently, gradient-norm matched.
+\emph{Frozen}: $r$ is frozen at the end of warm-up, which tests whether tracking the evolving co-firing structure matters.
+\emph{Gate~1} passes if \codi{} has lower absorption than each of the five pair-identity and magnitude controls (\unidi-m, \exdi-m, both shuffles, frequency-only), with a 95\% paired bootstrap CI that excludes zero and a Holm-adjusted Wilcoxon $p<0.05$. We fixed this criterion before running the test seeds.
+
+\section{Experimental setup}\label{sec:setup}
+\paragraph{Benchmark.} Activations $x=\sum_j z_jg_j\in\mathbb R^{64}$ are built from $N=128$ random unit directions: 12 families of one parent and 3 children (parent probability $0.06$; given the parent, exactly one child is active with probability $0.8$; a child never fires without its parent), 10 correlated pairs ($\cos=0.6$), and 60 independent features. Magnitudes are $\mathcal U[0.5,1.5]$, fresh samples are drawn every step, and the seed controls the directions, data stream and initialisation.
+\paragraph{SAEs and training.} $m=128$, BatchTopK with $k=5$ (ground-truth $L_0\approx4$), AuxK ($k_{\text{aux}}=32$), Adam~\citep{kingma2015adam} with learning rate $3\cdot10^{-3}$ ($\times0.1$ for the last 20\%), batch 1024, 2{,}500 steps, decoder rows renormalised after every step. One SAE trains in about \trainSec{}\,s on one CPU core.
+\paragraph{Metrics.} For each ground-truth feature we take the latent with maximal decoder cosine (alternatives in \S\ref{sec:matching}). The absorption of parent $p$ is $\Pr[f_{\ell_p}=0\mid z_p>0,\exists c: z_c>0]$, averaged over parents. We also report FVU, the dead-latent fraction, and contamination, the mean $|\cos(w_{\ell_c},g_p)|$ over children, whose true value is near 0. All metrics use 40{,}000 held-out samples.
+\paragraph{Baselines and selection.} OrtSAE follows Eq.~4 of~\citep{korznikov2025ortsae}: the chunk count $K=\lceil m/8192\rceil$ is 1 at our size, the maximum is over signed cosines, and the penalty is applied every step. \ctr{} follows Eqs.~15--16 of~\citep{jin2026c2r}: a full nearest-neighbour search (one chunk), gradients through both $\rho^2$ and $\|Z\|$, and $T=1$ (their period-$T$ updates are an efficiency device). Strengths were selected on validation seeds 100--104, disjoint from the test seeds, by a rule fixed in advance: lowest validation absorption subject to FVU $\le1.25\times$ the BatchTopK FVU. This selected \codi{} $\lambda=\lamCoDI$, OrtSAE $\lambda=\lamOrt$ and \ctr{} $\lambda=\lamCtr$ (Table~\ref{tab:tuning}, which also records an extension of the OrtSAE grid).
+\paragraph{Statistics.} Test seeds 0--29 are shared across arms, so every comparison is paired by seed. We report means with 95\% bootstrap CIs (10{,}000 resamples), paired bootstrap CIs of differences, and two-sided Wilcoxon signed-rank tests, with a Holm correction over the five Gate-1 controls.
+
+\section{Results}\label{sec:results}
+\subsection{Gate 1: pair identity, not penalty magnitude, carries the absorption benefit}\label{sec:gate1}
+\input{tables/gate1.tex}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_gate1.pdf}
+\caption{Gate~1 (\nSeeds{} seeds). (a) Absorption with 95\% bootstrap CIs. (b) Paired differences between \codi{} and each Gate-1 control (all Holm-adjusted Wilcoxon $p\le\maxHolm$). (c) FVU versus absorption; filled markers are \codi, BatchTopK and the published penalties.}
+\label{fig:gate1}
+\end{figure}
+Table~\ref{tab:gate1} and Fig.~\ref{fig:gate1} give the verdict: \textbf{Gate~1 passes for all \gateNpass{} controls}. \codi{} reduces BatchTopK absorption from \AbsBTK{} to \AbsCoDI{} (\relRedBTK{} relative reduction) at an FVU cost of \FvuBTK{}$\to$\FvuCoDI{}. Each control removes one ingredient, and each loses ($\Delta$ = \codi{} minus control):
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Magnitude.} \unidi{} with the same per-step gradient norm as \codi{} has higher absorption ($\Delta=\dAbsUniM$, CI $[\dAbsUniMlo,\dAbsUniMhi]$, Holm $p=\holmUniM$) and higher FVU (\FvuUniM). Gradient-matched \exdi{} is much worse ($\Delta=\dAbsExM$, CI $[\dAbsExMlo,\dAbsExMhi]$).
+\item \textbf{Pair identity.} Shuffling which pairs receive \codi's weights, with the weight multiset unchanged, raises absorption to \AbsShuf{} ($\Delta=\dAbsShuf$, CI $[\dAbsShuflo,\dAbsShufhi]$). Adding gradient-norm matching does not help (\AbsShufG; Holm $p=\holmShufG$).
+\item \textbf{Frequency.} Weights that keep only marginal firing rates are better than shuffling but still worse than \codi{} ($\Delta=\dAbsFreq$, CI $[\dAbsFreqlo,\dAbsFreqhi]$).
+\end{itemize}
+The controls did not receive weaker regularisation. Gradient matching is computed on each control's own state, where co-active pairs remain non-orthogonal, so the controls received a \emph{larger} average penalty gradient than \codi{} (last column of Table~\ref{tab:gate1}; e.g.\ \GnUniM{} for \unidi-m versus \GnCoDI{}). \codi{} also has lower FVU than every control (Fig.~\ref{fig:gate1}c). The decomposition behaves as Eq.~\ref{eq:decomp} suggests: at the same $\lambda$, \unidi{} reaches lower absorption (\AbsUniDI) only at FVU \FvuUniDI{}, while \exdi{} gives absorption \AbsExDI{} at FVU \FvuExDI{} and \DeadExDI{} dead latents. The uniform penalty's benefit comes from its co-firing half and most of its cost from its exclusive half. Finally, freezing $r$ after warm-up loses part of the benefit ($\Delta=\dAbsFroz$, CI $[\dAbsFrozlo,\dAbsFrozhi]$): the penalty must follow the co-firing structure as it evolves.
+
+\subsection{Dynamics: \codi{} reverses partial absorption, and only while it acts}\label{sec:dynamics}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_dynamics.pdf}
+\caption{Training dynamics (mean, 95\% CI over \nSeeds{} seeds). (a) Absorption and (b) contamination of child latents by the parent direction (from step 125; after the first step absorption is \trajInit{} in every arm). (c) Mid-training switches at step \swStep{} (dashed line).}
+\label{fig:dynamics}
+\end{figure}
+In BatchTopK, absorption reaches a minimum of \trajMinBTK{} around step \trajMinStepBTK{} and then \emph{grows} to \AbsBTK{} while contamination rises (Fig.~\ref{fig:dynamics}a,b). Absorption thus develops during training rather than being fixed at initialisation. \codi{} keeps contamination lower (\ContCoDI{} versus \ContBTK{} at the end), reduces the parent--child decoder cosine from \pccosBTK{} to \pccosCoDI{}, increases co-firing of matched parent and child latents ($r=\rpcCoDI$ versus \rpcBTK), and reduces the share of partially absorbed parents from \PartPctBTK{} to \PartPctCoDI.
+
+Four mid-training switches at step \swStep{} (30 seeds each; Fig.~\ref{fig:dynamics}c) separate prevention from reversal:
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{BatchTopK$\to$\codi{} (reversal).} Absorption falls from \ivOnPre{} to \ivOnEnd{} (CI $[\ivOnEndlo,\ivOnEndhi]$), statistically indistinguishable from \codi{} trained throughout ($\Delta=\ivOnVC$, CI $[\ivOnVClo,\ivOnVChi]$, $p=\ivOnVCp$).
+\item \textbf{\codi$\to$off (maintenance).} Absorption returns from \ivOffPre{} to \ivOffEnd{}, close to but below BatchTopK ($\Delta=\ivOffVB$, CI $[\ivOffVBlo,\ivOffVBhi]$).
+\item \textbf{\codi$\to$shuffled pairs.} Absorption rises to \ivShEnd{}, the level of shuffling from the start (\AbsShufG).
+\item \textbf{\unidi-m$\to$\codi.} Absorption falls from \ivUmPre{} to \ivUmEnd{}, again matching \codi{} ($\Delta=\ivUmVC$, CI $[\ivUmVClo,\ivUmVChi]$).
+\end{itemize}
+The reduced-absorption state is therefore not a basin that persists without the penalty. It is maintained by continuing pressure on the specific co-firing pairs, and that pressure can be applied late in training (for example, when fine-tuning an existing SAE).
+
+\subsection{Feature-matching audit}\label{sec:matching}
+\input{tables/matching.tex}
+Absorption metrics depend on which latent is taken to represent each ground-truth feature. Maximum decoder cosine, the default here and in most synthetic studies, is not one-to-one. In \CollBTK{} of 12 families for BatchTopK (\CollCoDI{} for \codi), a parent and one of its children are matched to the \emph{same} latent, typically because one child has no dedicated latent. A one-to-one Hungarian assignment changes the absolute numbers considerably (BatchTopK \AbsBTK{}$\to$\HungBTK; Table~\ref{tab:matching}) and agrees with max-cosine on only \AgrHBTK{} of family features. Activation-correlation matching agrees more closely (\AgrCBTK). \textbf{None of our conclusions changes.} Under Hungarian matching, \codi{} remains lower than \unidi-m ($\Delta=\mHdUniM$, CI $[\mHdUniMlo,\mHdUniMhi]$), gradient-matched shuffling ($\Delta=\mHdShufG$, CI $[\mHdShufGlo,\mHdShufGhi]$) and frequency-only ($\Delta=\mHdFreq$, CI $[\mHdFreqlo,\mHdFreqhi]$). The same holds under activation-correlation matching, where all Gate-1 CIs also exclude zero (e.g.\ shuffled $\Delta=\mCdShufG$, CI $[\mCdShufGlo,\mCdShufGhi]$). We recommend that synthetic absorption studies report at least one one-to-one matching next to max-cosine.
+
+\subsection{Comparison with published penalties and robustness}\label{sec:baselines}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_matching_pareto.pdf}
+\caption{(a) Absorption under three feature matchings (mean, 95\% CI, 30 seeds). (b) Strength sweeps (10 seeds per point): absorption against FVU for each penalty, with BatchTopK and Matryoshka for reference.}
+\label{fig:pareto}
+\end{figure}
+At their validation-selected strengths, OrtSAE reaches absorption \AbsOrt{} at FVU \FvuOrt{} and \ctr{} reaches \AbsCtr{} at FVU \FvuCtr{}. \codi{} is lower than both (by $\dAbsOrt$, CI $[\dAbsOrtlo,\dAbsOrthi]$, and by $\dAbsCtr$, CI $[\dAbsCtrlo,\dAbsCtrhi]$), and also has lower FVU than both (versus OrtSAE $\Delta=\dFvuOrt$, CI $[\dFvuOrtlo,\dFvuOrthi]$, $p=\dFvuOrtp$). \textbf{\codi{} loses on dead latents}: \DeadCoDI{} versus \DeadOrt{} (OrtSAE), \DeadCtr{} (\ctr) and \DeadBTK{} (BatchTopK). The strength sweeps (Fig.~\ref{fig:pareto}b) show the same ordering along the frontier. At large $\lambda$, \unidi{} and \ctr{} reach lower absolute absorption than \codi, but only at a substantially higher FVU. Matryoshka reaches lower absorption than \codi{} (\absMat{}), but at a higher FVU (\fvuMat{}) and with lower independent-feature recovery (\indMat{} versus \IndBTK{} for BatchTopK); \codi{} is not the lowest-absorption method overall, and our claim concerns which pairs an orthogonality penalty must act on.
+
+\input{tables/robust.tex}
+Table~\ref{tab:robust} repeats the two decisive controls at dictionary widths 96 and 256, with weaker correlated pairs ($\rho=0.3$) and with rarer children ($P(c\mid p)=0.6$). \codi's advantage over the shuffled control holds in every condition (all CIs exclude zero). Its advantage over gradient-matched \unidi{} holds at both widths and at $\rho=0.3$, but vanishes with rarer children ($P(c\mid p)=0.6$, CI includes zero), where BatchTopK absorption is itself low; pair identity matters most when absorption is substantial.
+
+\subsection{Transfer test on a language model: Pythia-160M}\label{sec:phase4}
+\paragraph{Protocol.} We fixed the following before running any test seed (\texttt{phase4/PROTOCOL.md}). SAEs are trained on the residual stream after block~8 of Pythia-160M-deduped~\citep{biderman2023pythia} ($d=768$) with \pNtrainTok{} tokens of The Pile~\citep{gao2020pile} (\texttt{pile-10k}, one epoch), $m=2048$, BatchTopK $k=32$, AuxK and \pSteps{} steps; the penalties and controls are the implementations used in the synthetic study. The primary metric is SAEBench first-letter absorption~\citep{karvonen2025saebench} (a port of the reference code with default settings), averaged over the \pNletters{} letters whose ground-truth probe has F1~$>0.6$, on \pNabsPrompts{} prompts. We also report SAEBench's full-absorption rate, FVU, $L_0$ and dead latents on $10^5$ held-out tokens, and CE loss recovered when the reconstruction replaces every non-BOS activation at block~8 (clean CE \pCEclean{}, zero-ablation CE \pCEzero{}). Grid centres were transferred from the synthetic study by matching the ratio of penalty to reconstruction gradient norms, and strengths were selected on validation seed~100 with the synthetic rule (\codi{} $\lambda=\pLamCoDI$, OrtSAE $\pLamOrt$, \ctr{} $\pLamCtr$; App.~\ref{app:phase4}); controls use \codi's $\lambda$. Test seeds are 0--4. \emph{Gate~2} passes if \codi{} has lower absorption than each of the four controls with a paired bootstrap 95\% CI that excludes zero and lower absorption on at least 4 of 5 seeds; it is \emph{partial} if only the CI against BatchTopK excludes zero; otherwise it fails. With $n=5$ the smallest two-sided Wilcoxon $p$ is 0.0625, so Wilcoxon tests are reported but cannot reach 0.05.
+
+\input{tables/phase4.tex}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_phase4_pythia.pdf}
+\caption{Pythia-160M-deduped, layer~8 (5 test seeds). (a) SAEBench first-letter absorption per arm (mean, 95\% bootstrap CI, individual seeds). (b) Paired differences, \codi{} minus each arm, with paired bootstrap 95\% CIs. (c, d) Absorption against FVU and against CE loss recovered (95\% CIs on both axes). Gate~2: \pVerdict.}
+\label{fig:phase4}
+\end{figure}
+\paragraph{Result: Gate~2 fails.} \codi's mean absorption (\pAbsCoDI{}, CI $[\pAbsCoDIlo,\pAbsCoDIhi]$) is below BatchTopK's (\pAbsBTK{}, CI $[\pAbsBTKlo,\pAbsBTKhi]$) on \pdAbsBTKn{} of 5 seeds, but the paired difference $\pdAbsBTK$ has CI $[\pdAbsBTKlo,\pdAbsBTKhi]$, which includes zero (Table~\ref{tab:phase4}, Fig.~\ref{fig:phase4}). \codi{} is also below UniDI-m ($\pdAbsUniM$, CI $[\pdAbsUniMlo,\pdAbsUniMhi]$), shuffled-gm ($\pdAbsShufG$, CI $[\pdAbsShufGlo,\pdAbsShufGhi]$) and frequency-only ($\pdAbsFreq$, CI $[\pdAbsFreqlo,\pdAbsFreqhi]$) in the mean, but on only \pdAbsUniMn{}, \pdAbsShufGn{} and \pdAbsFreqn{} of 5 seeds respectively, every CI includes zero, and the Holm-adjusted Wilcoxon $p$ values are \pdAbsUniMholm{}, \pdAbsShufGholm{} and \pdAbsFreqholm{}. Validation already hinted at this: on seed~100 the selected \codi{} reached \pValAbsCoDI{} against \pValAbsBTK{} for BatchTopK. ExDI-m has the lowest absorption score of all arms (\pAbsExM{}; \codi{} minus ExDI-m $=\pdAbsExM$, CI $[\pdAbsExMlo,\pdAbsExMhi]$, \codi{} lower on \pdAbsExMn{} of 5 seeds), so \codi{} fails that control outright. ExDI-m is, however, a badly degraded dictionary: FVU \pFvuExM{}, CE loss recovered \pCeExM{}, \pDeadExM{} of latents dead, and a full-absorption rate of \pFullExM{} against \pFullCoDI{} for \codi{}. Frequency-only shows the same pattern more weakly (FVU \pFvuFreq{}, CE recovered \pCeFreq{}, dead \pDeadFreq{}, full absorption \pFullFreq{}). Mean absorption fraction can therefore be lowered by degrading the dictionary, so it should always be reported with full absorption, FVU and CE loss recovered. Under the pre-specified rule these comparisons nevertheless count against \codi. Seed-to-seed variation is large relative to all of these effects (BatchTopK absorption has SD \pSdBTK{} across seeds around a mean of \pAbsBTK{}).
+
+\paragraph{Reconstruction and published penalties.} \codi{} raises FVU over BatchTopK by $\pdFvuBTK$ (CI $[\pdFvuBTKlo,\pdFvuBTKhi]$, higher on every seed) and changes CE loss recovered by $\pdCeBTK$ (CI $[\pdCeBTKlo,\pdCeBTKhi]$, lower on all 5 seeds). Its FVU is lower than that of all four controls on every seed, but higher than OrtSAE's (\pFvuOrt{}) and \ctr's (\pFvuCtr{}), and its CE loss recovered is lower than both (\pCeCoDI{} versus \pCeOrt{} and \pCeCtr{}). Its dead-latent fraction stays small (\pDeadCoDI{}, BatchTopK \pDeadBTK{}). Against OrtSAE, \codi's absorption is lower by $\pdAbsOrt$ with a paired bootstrap CI of $[\pdAbsOrtlo,\pdAbsOrthi]$ on \pdAbsOrtn{} of 5 seeds, the only absorption comparison whose CI excludes zero in \codi's favour; the upper end is almost zero, the Holm-adjusted Wilcoxon $p$ is \pdAbsOrtholm{}, and percentile bootstrap intervals are anti-conservative with 5 samples, so we do not treat it as evidence. Against \ctr{} the difference is $\pdAbsCtr$ (CI $[\pdAbsCtrlo,\pdAbsCtrhi]$).
+
+\paragraph{Interpretation.} The synthetic result, that the absorption benefit of orthogonality comes from pushing apart co-firing pairs, is not confirmed on Pythia-160M at this scale. The test does not establish the opposite either. Five seeds resolve none of the differences between the reasonable dictionaries, and the training budget (\pSteps{} steps, about $1.6$M tokens, $m=2048$) is far below the budgets at which SAEBench SAEs are usually evaluated. A better-powered test (more seeds, longer training, wider dictionaries, more layers and models) is required before any claim about language-model SAEs.
+
+
+\section{Limitations}\label{sec:limits}
+\textbf{Scale and realism.} All causal evidence (Gate~1, interventions, matching audit, robustness) comes from a 64-dimensional synthetic benchmark with binary hierarchies, $m=N=128$ and fixed $k$. Real activations have heavy-tailed feature frequencies, non-binary hierarchies and no ground truth. Our one language-model test (\S\ref{sec:phase4}) failed its pre-specified gate: on Pythia-160M, \codi{} was not reliably better than BatchTopK or the controls, ExDI-m had a lower absorption score, and \codi{} cost reconstruction. That test is small (5 seeds, \pSteps{} CPU training steps, $m=2048$, one model, one layer, one absorption task), so it neither confirms nor rules out transfer at realistic SAE scales. \textbf{Absorption metric.} On Pythia-160M the two most degraded dictionaries (ExDI-m and frequency-only) have low SAEBench mean absorption fractions but high full-absorption rates, so the primary metric should be read together with reconstruction and full absorption. \textbf{Dead latents.} In the synthetic study \codi{} roughly doubles the dead-latent fraction relative to BatchTopK (on Pythia-160M: \pDeadCoDI{} versus \pDeadBTK{}). \textbf{Cost.} The $m\times m$ co-occurrence matrix is infeasible at $m\approx10^5$ without the chunking used by OrtSAE and \ctr{}, which we have not evaluated. \textbf{Scope of the causal claim.} Gate~1 shows that the co-firing \emph{identity} of penalised pairs matters. That the relevant pairs are specifically parent--child pairs is supported by the contamination and co-firing measurements, which are correlational. Gradient-norm matching equalises decoder-gradient magnitude, not its direction or Adam's per-parameter normalisation. \textbf{Baselines.} OrtSAE and \ctr{} are our re-implementations at a scale far below their original settings. Their absolute numbers should not be compared with published LLM results.
+
+\section{Conclusion}
+Orthogonality penalties reduce feature absorption, but not because they make all decoders orthogonal. Splitting the uniform penalty exactly by co-firing and controlling for magnitude, pair identity and frequency shows that the benefit comes from pushing apart latents that \emph{fire together}: partially absorbed parent--child pairs whose child decoder carries the parent direction. The effect reverses existing absorption and lasts only while the penalty acts. Whether the same pairs drive absorption in language-model SAEs remains open. Our pre-specified Pythia-160M test did not confirm it: \codi{} absorption was \pAbsCoDI{} against \pAbsBTK{} for BatchTopK (paired CI $[\pdAbsBTKlo,\pdAbsBTKhi]$), no control was beaten reliably, and \codi{} cost reconstruction. The same test showed that mean absorption can be driven down by a collapsed dictionary, so absorption results should always be reported with full absorption and reconstruction. A better-powered test at realistic scale is the necessary next step.
+
+\paragraph{Reproducibility.} Code, raw per-run results, the statistics script, figure and table generators, and a claim ledger that maps every number in this paper to its source are released with the paper. The full synthetic CPU study (about 1{,}400 SAEs) takes roughly an hour on 8 cores; the Pythia-160M study (\pNtestSAE{} test SAEs plus 13 validation SAEs) takes about two hours on the same 8 cores, plus about 25 minutes to cache activations and probes.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Hyper-parameters and selection}\label{app:hparams}
+\input{tables/tuning.tex}
+All runs share the following setup. Data: $d=64$, $N=128$ (12 families of 1+3, 10 pairs with $\rho=0.6$, 60 independent features). SAE: $m=128$, BatchTopK $k=5$, $W_e$ initialised to $W_d^\top$, EMA decay $0.99$ for $\pi$, $C$ and the inference threshold. AuxK: $k_{\text{aux}}=32$, coefficient $1/32$, a latent counts as dead after 100 silent steps. Penalty warm-up: 200 steps (restarted after each mid-training switch). OrtSAE's selection hit the top of its initial grid (\lamOrtBefore), so we extended the grid with the same rule before running test seeds for the final value (\lamOrt); both are recorded in \texttt{results/v2\_tuning.json}. Seeds: validation 100--104, test 0--29, sweeps and robustness 0--9. Shuffle permutations use a separate seeded generator.
+
+\section{Phase-4 (Pythia-160M) settings and selection}\label{app:phase4}
+Grids (centre $\times\{0.3,1,3,10\}$): \codi{} \{\pGridCoDI\}, OrtSAE \{\pGridOrt\}, \ctr{} \{\pGridCtr\}. Rule: lowest validation (seed~100) absorption subject to FVU $\le1.25\times$ the BatchTopK validation FVU (\pValFvuBTK). SAE: Adam, learning rate $10^{-3}$ ($\times0.1$ for the last 20\%), batch 1024, decoder rows renormalised every step, $b_{\text{dec}}$ initialised to the mean of $16$k training tokens, penalty warm-up 200 steps, AuxK $k_{\text{aux}}=32$ with coefficient $1/32$. Activations are scaled by one constant so that $\mathbb E\|x\|^2=d$; context 128 tokens with the BOS position excluded. Per-run results: \texttt{results/phase4\_pythia.json}; validation runs: \texttt{results/phase4\_tune.json}; statistics: \texttt{results/phase4\_pythia\_summary.json}.
+
+\section{Implementation audit}\label{app:audit}
+We audited the implementation before running any test seeds (full report in \texttt{audit/phase1\_audit.md}). 25 unit tests check the following. (i) Eq.~\ref{eq:r}: symmetry, range, the zero guard for never-firing latents (no division by zero or NaN), invariance to activation scale, agreement with the definition on a single batch, and that the EMA preserves $C_{ij}\le\min(\pi_i,\pi_j)$. (ii) Eq.~\ref{eq:decomp} in value and gradient to $10^{-12}$ (float64). (iii) Stop-gradient weights. The shuffled control preserves the weight multiset while changing identities. The frequency-only control matches its formula. Gradient-matched penalties reproduce \codi's gradient norm to $10^{-4}$. Frozen weights do not track. (iv) OrtSAE against a brute-force evaluation of Eq.~4 (including the multi-chunk path and signed, not absolute, cosine), and \ctr{} against a brute-force Eq.~16 with non-zero gradients to both decoder and activations. (v) Hungarian matching is one-to-one, and all three matchings recover the identity for an oracle decoder.
+Because $r$ is an EMA over about 100 batches, we compared it with $r$ computed on $10^5$ fresh samples for trained \codi{} SAEs (3 seeds). The agreement is moderate (Pearson \audCorr{} over live off-diagonal pairs, mean absolute error \audMae), and better than that of a single training batch (\audBCorr, \audBMae). Most pairs have small $r$, so these pair-level correlations are dominated by estimation noise on rare pairs; the penalty therefore acts on a noisy but informative estimate of co-firing, and the shuffled and frequency-only controls show that this estimate carries the pair-identity signal.
+
+\section{Compute}
+All experiments ran on one 8-core CPU without a GPU. Validation selection, Gate~1 (360 SAEs), interventions (120), sweeps (about 300) and robustness (160) took about one hour in total. The Pythia-160M study (activation caching, calibration, validation and test SAEs) took about two and a half hours on the same CPU.
+
+\newpage
+\input{checklist.tex}
+
+\end{document}
