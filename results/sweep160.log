@@ -1,0 +1,6 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  85%|████████▌ | 126/148 [00:00<00:00, 1243.02it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1328.26it/s]
+EleutherAI/pythia-160m-deduped layer 1 {'n_gt_0p6': 25, 'mean_f1': 0.7876143197580039} 555
+EleutherAI/pythia-160m-deduped layer 3 {'n_gt_0p6': 24, 'mean_f1': 0.781392261716684} 564
+EleutherAI/pythia-160m-deduped layer 5 {'n_gt_0p6': 24, 'mean_f1': 0.7601058151844717} 574
+EleutherAI/pythia-160m-deduped layer 8 {'n_gt_0p6': 24, 'mean_f1': 0.7490569256512818} 583
+EleutherAI/pythia-160m-deduped layer 11 {'n_gt_0p6': 7, 'mean_f1': 0.4756288254366367} 594

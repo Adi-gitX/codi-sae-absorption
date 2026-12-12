@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 1187.92it/s]
+EleutherAI/pythia-70m-deduped layer 0 {'n_gt_0p6': 6, 'mean_f1': 0.5336988699954254} 252
+EleutherAI/pythia-70m-deduped layer 1 {'n_gt_0p6': 6, 'mean_f1': 0.5298503417003372} 262
+EleutherAI/pythia-70m-deduped layer 2 {'n_gt_0p6': 7, 'mean_f1': 0.524762280912322} 272
+EleutherAI/pythia-70m-deduped layer 3 {'n_gt_0p6': 6, 'mean_f1': 0.5098362959609466} 282
+EleutherAI/pythia-70m-deduped layer 4 {'n_gt_0p6': 0, 'mean_f1': 0.3625688248513035} 292
+EleutherAI/pythia-70m-deduped layer 5 {'n_gt_0p6': 0, 'mean_f1': 0.2394116413018962} 302
