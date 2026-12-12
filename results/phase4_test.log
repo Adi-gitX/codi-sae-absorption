@@ -1,0 +1,78 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:   1%|          | 1/148 [00:00<00:17,  8.26it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 768.33it/s]
+CFG {'m': 2048, 'k': 32, 'batch': 1024, 'steps': 1600, 'lr': 0.001, 'warmup_ortho': 200, 'lr_decay_at': 0.8} ce_ref {'clean': 4.211351007223129, 'zero': 15.783807575702667}
+/workspace/frontier-ai-paper/phase4/fast_sae.py:26: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:916.)
+  a_s = torch.sparse_coo_tensor(idx[[1, 0]], torch.ones(idx.shape[1]), (a.shape[1], B))
+/workspace/frontier-ai-paper/phase4/fast_sae.py:26: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:916.)
+  a_s = torch.sparse_coo_tensor(idx[[1, 0]], torch.ones(idx.shape[1]), (a.shape[1], B))
+/workspace/frontier-ai-paper/phase4/fast_sae.py:26: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:916.)
+  a_s = torch.sparse_coo_tensor(idx[[1, 0]], torch.ones(idx.shape[1]), (a.shape[1], B))
+/workspace/frontier-ai-paper/phase4/fast_sae.py:26: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:916.)
+  a_s = torch.sparse_coo_tensor(idx[[1, 0]], torch.ones(idx.shape[1]), (a.shape[1], B))
+/workspace/frontier-ai-paper/phase4/fast_sae.py:26: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:916.)
+  a_s = torch.sparse_coo_tensor(idx[[1, 0]], torch.ones(idx.shape[1]), (a.shape[1], B))
+/workspace/frontier-ai-paper/phase4/fast_sae.py:26: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:916.)
+  a_s = torch.sparse_coo_tensor(idx[[1, 0]], torch.ones(idx.shape[1]), (a.shape[1], B))
+/workspace/frontier-ai-paper/phase4/fast_sae.py:26: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:916.)
+  a_s = torch.sparse_coo_tensor(idx[[1, 0]], torch.ones(idx.shape[1]), (a.shape[1], B))
+/workspace/frontier-ai-paper/phase4/fast_sae.py:26: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:916.)
+  a_s = torch.sparse_coo_tensor(idx[[1, 0]], torch.ones(idx.shape[1]), (a.shape[1], B))
+/workspace/frontier-ai-paper/phase4/run.py:121: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  pen_gradnorm=float(np.mean(gn)) if gn else 0.0, final_rec=float(rec))
+/workspace/frontier-ai-paper/phase4/run.py:121: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  pen_gradnorm=float(np.mean(gn)) if gn else 0.0, final_rec=float(rec))
+/workspace/frontier-ai-paper/phase4/run.py:121: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  pen_gradnorm=float(np.mean(gn)) if gn else 0.0, final_rec=float(rec))
+UniDI_matched      s2   lam=530    abs=0.0363 full=0.0600 fvu=0.0851 ce_rec=0.8975 l0=33.3 dead=0.005 t=852s
+UniDI_matched      s0   lam=530    abs=0.0545 full=0.0773 fvu=0.0850 ce_rec=0.8945 l0=33.4 dead=0.003 t=875s
+UniDI_matched      s1   lam=530    abs=0.0286 full=0.0508 fvu=0.0859 ce_rec=0.8982 l0=33.4 dead=0.006 t=886s
+/workspace/frontier-ai-paper/phase4/run.py:121: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  pen_gradnorm=float(np.mean(gn)) if gn else 0.0, final_rec=float(rec))
+/workspace/frontier-ai-paper/phase4/run.py:121: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  pen_gradnorm=float(np.mean(gn)) if gn else 0.0, final_rec=float(rec))
+/workspace/frontier-ai-paper/phase4/run.py:121: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  pen_gradnorm=float(np.mean(gn)) if gn else 0.0, final_rec=float(rec))
+/workspace/frontier-ai-paper/phase4/run.py:121: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  pen_gradnorm=float(np.mean(gn)) if gn else 0.0, final_rec=float(rec))
+/workspace/frontier-ai-paper/phase4/run.py:121: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  pen_gradnorm=float(np.mean(gn)) if gn else 0.0, final_rec=float(rec))
+CoDI_shuffled_gm   s3   lam=530    abs=0.0713 full=0.0749 fvu=0.0855 ce_rec=0.8986 l0=33.2 dead=0.004 t=1152s
+CoDI_shuffled_gm   s0   lam=530    abs=0.0382 full=0.0692 fvu=0.0856 ce_rec=0.8908 l0=33.3 dead=0.002 t=1152s
+CoDI_shuffled_gm   s2   lam=530    abs=0.0348 full=0.0534 fvu=0.0855 ce_rec=0.8978 l0=33.4 dead=0.005 t=1165s
+CoDI_shuffled_gm   s4   lam=530    abs=0.0534 full=0.0644 fvu=0.0859 ce_rec=0.8920 l0=33.5 dead=0.004 t=1171s
+CoDI_shuffled_gm   s1   lam=530    abs=0.0282 full=0.0475 fvu=0.0862 ce_rec=0.8717 l0=33.4 dead=0.004 t=1222s
+UniDI_matched      s3   lam=530    abs=0.0616 full=0.0713 fvu=0.0851 ce_rec=0.9002 l0=33.2 dead=0.008 t=850s
+UniDI_matched      s4   lam=530    abs=0.0564 full=0.0624 fvu=0.0851 ce_rec=0.8967 l0=33.4 dead=0.003 t=874s
+ExDI_matched       s0   lam=530    abs=0.0006 full=0.4390 fvu=0.1247 ce_rec=0.5497 l0=32.3 dead=0.327 t=1030s
+ExDI_matched       s4   lam=530    abs=0.0021 full=0.4340 fvu=0.1268 ce_rec=0.5754 l0=32.6 dead=0.351 t=1001s
+ExDI_matched       s2   lam=530    abs=0.0260 full=0.3612 fvu=0.1275 ce_rec=0.5782 l0=31.9 dead=0.326 t=1024s
+ExDI_matched       s1   lam=530    abs=0.0096 full=0.3838 fvu=0.1293 ce_rec=0.5680 l0=32.2 dead=0.297 t=1029s
+ExDI_matched       s3   lam=530    abs=0.0187 full=0.4506 fvu=0.1268 ce_rec=0.5808 l0=32.1 dead=0.353 t=1023s
+CoDI_freq          s0   lam=530    abs=0.0455 full=0.1210 fvu=0.1058 ce_rec=0.7968 l0=32.8 dead=0.431 t=1126s
+CoDI_freq          s1   lam=530    abs=0.0435 full=0.0963 fvu=0.1088 ce_rec=0.7710 l0=32.6 dead=0.406 t=1146s
+CoDI_freq          s2   lam=530    abs=0.0196 full=0.0907 fvu=0.1090 ce_rec=0.8127 l0=32.8 dead=0.259 t=1165s
+CoDI               s0   lam=530    abs=0.0130 full=0.0485 fvu=0.0819 ce_rec=0.9058 l0=33.2 dead=0.018 t=790s
+CoDI               s2   lam=530    abs=0.0591 full=0.0725 fvu=0.0816 ce_rec=0.9036 l0=33.1 dead=0.013 t=811s
+CoDI               s1   lam=530    abs=0.0296 full=0.0515 fvu=0.0821 ce_rec=0.9024 l0=33.2 dead=0.017 t=830s
+CoDI_freq          s3   lam=530    abs=0.0375 full=0.1293 fvu=0.1079 ce_rec=0.8100 l0=32.4 dead=0.403 t=1154s
+CoDI               s3   lam=530    abs=0.0228 full=0.0611 fvu=0.0819 ce_rec=0.9006 l0=32.9 dead=0.020 t=825s
+CoDI_freq          s4   lam=530    abs=0.0311 full=0.1431 fvu=0.1076 ce_rec=0.8217 l0=32.8 dead=0.449 t=1139s
+OrtSAE             s0   lam=1200   abs=0.0196 full=0.0486 fvu=0.0778 ce_rec=0.9157 l0=33.5 dead=0.000 t=660s
+OrtSAE             s1   lam=1200   abs=0.0488 full=0.0625 fvu=0.0779 ce_rec=0.9134 l0=33.4 dead=0.000 t=659s
+OrtSAE             s2   lam=1200   abs=0.0453 full=0.0693 fvu=0.0781 ce_rec=0.9104 l0=33.2 dead=0.000 t=655s
+OrtSAE             s3   lam=1200   abs=0.0701 full=0.0824 fvu=0.0777 ce_rec=0.9129 l0=33.2 dead=0.000 t=653s
+CoDI               s4   lam=530    abs=0.0395 full=0.0665 fvu=0.0822 ce_rec=0.9045 l0=33.3 dead=0.013 t=838s
+OrtSAE             s4   lam=1200   abs=0.1077 full=0.0952 fvu=0.0781 ce_rec=0.9172 l0=33.5 dead=0.000 t=664s
+C2R                s0   lam=130    abs=0.0184 full=0.0448 fvu=0.0779 ce_rec=0.9095 l0=33.5 dead=0.006 t=792s
+C2R                s1   lam=130    abs=0.0385 full=0.0477 fvu=0.0783 ce_rec=0.9053 l0=33.5 dead=0.007 t=778s
+C2R                s2   lam=130    abs=0.0292 full=0.0663 fvu=0.0777 ce_rec=0.9063 l0=33.3 dead=0.006 t=767s
+C2R                s3   lam=130    abs=0.0313 full=0.0438 fvu=0.0774 ce_rec=0.9065 l0=33.4 dead=0.007 t=754s
+C2R                s4   lam=130    abs=0.0798 full=0.0771 fvu=0.0782 ce_rec=0.9141 l0=33.4 dead=0.006 t=728s
+test done 4382
