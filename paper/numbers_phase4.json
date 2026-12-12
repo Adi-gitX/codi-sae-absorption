@@ -1,0 +1,1550 @@
+{
+ "pNtrainTok": {
+  "value": "1{,}650{,}111",
+  "src": "results/phase4_pythia.json / results/phase4_tune.json / phase4_pythia_summary.json:gate2 (cfg, meta, ce_ref, lambdas, grids)"
+ },
+ "pNletters": {
+  "value": "22",
+  "src": "results/phase4_pythia.json / results/phase4_tune.json / phase4_pythia_summary.json:gate2 (cfg, meta, ce_ref, lambdas, grids)"
+ },
+ "pNabsPrompts": {
+  "value": "8{,}229",
+  "src": "results/phase4_pythia.json / results/phase4_tune.json / phase4_pythia_summary.json:gate2 (cfg, meta, ce_ref, lambdas, grids)"
+ },
+ "pSteps": {
+  "value": "1{,}600",
+  "src": "results/phase4_pythia.json / results/phase4_tune.json / phase4_pythia_summary.json:gate2 (cfg, meta, ce_ref, lambdas, grids)"
+ },
+ "pCEclean": {
+  "value": "4.21",
+  "src": "results/phase4_pythia.json / results/phase4_tune.json / phase4_pythia_summary.json:gate2 (cfg, meta, ce_ref, lambdas, grids)"
+ },
+ "pCEzero": {
+  "value": "15.78",
+  "src": "results/phase4_pythia.json / results/phase4_tune.json / phase4_pythia_summary.json:gate2 (cfg, meta, ce_ref, lambdas, grids)"
+ },
+ "pLamCoDI": {
+  "value": "530",
+  "src": "results/phase4_pythia.json / results/phase4_tune.json / phase4_pythia_summary.json:gate2 (cfg, meta, ce_ref, lambdas, grids)"
+ },
+ "pLamOrt": {
+  "value": "1200",
+  "src": "results/phase4_pythia.json / results/phase4_tune.json / phase4_pythia_summary.json:gate2 (cfg, meta, ce_ref, lambdas, grids)"
+ },
+ "pLamCtr": {
+  "value": "130",
+  "src": "results/phase4_pythia.json / results/phase4_tune.json / phase4_pythia_summary.json:gate2 (cfg, meta, ce_ref, lambdas, grids)"
+ },
+ "pGridCoDI": {
+  "value": "53, 180, 530, 1800",
+  "src": "results/phase4_pythia.json / results/phase4_tune.json / phase4_pythia_summary.json:gate2 (cfg, meta, ce_ref, lambdas, grids)"
+ },
+ "pGridOrt": {
+  "value": "1200, 4000, 12000, 40000",
+  "src": "results/phase4_pythia.json / results/phase4_tune.json / phase4_pythia_summary.json:gate2 (cfg, meta, ce_ref, lambdas, grids)"
+ },
+ "pGridCtr": {
+  "value": "13, 44, 130, 440",
+  "src": "results/phase4_pythia.json / results/phase4_tune.json / phase4_pythia_summary.json:gate2 (cfg, meta, ce_ref, lambdas, grids)"
+ },
+ "pValFvuBTK": {
+  "value": "0.072",
+  "src": "results/phase4_pythia.json / results/phase4_tune.json / phase4_pythia_summary.json:gate2 (cfg, meta, ce_ref, lambdas, grids)"
+ },
+ "pVerdict": {
+  "value": "FAIL",
+  "src": "results/phase4_pythia.json / results/phase4_tune.json / phase4_pythia_summary.json:gate2 (cfg, meta, ce_ref, lambdas, grids)"
+ },
+ "pValAbsBTK": {
+  "value": "0.021",
+  "src": "results/phase4_tune.json:runs[seed=100,BatchTopK].absorption"
+ },
+ "pValAbsCoDI": {
+  "value": "0.019",
+  "src": "results/phase4_tune.json:runs[seed=100,CoDI,selected lambda].absorption"
+ },
+ "pNtestSAE": {
+  "value": "40",
+  "src": "results/phase4_pythia.json:len(runs)"
+ },
+ "pAbsBTK": {
+  "value": "0.047",
+  "src": "results/phase4_pythia_summary.json:arms.BatchTopK.absorption.mean"
+ },
+ "pAbsBTKlo": {
+  "value": "0.025",
+  "src": "results/phase4_pythia_summary.json:arms.BatchTopK.absorption.ci[0]"
+ },
+ "pAbsBTKhi": {
+  "value": "0.070",
+  "src": "results/phase4_pythia_summary.json:arms.BatchTopK.absorption.ci[1]"
+ },
+ "pFullBTK": {
+  "value": "0.058",
+  "src": "results/phase4_pythia_summary.json:arms.BatchTopK.full_absorption.mean"
+ },
+ "pFullBTKlo": {
+  "value": "0.047",
+  "src": "results/phase4_pythia_summary.json:arms.BatchTopK.full_absorption.ci[0]"
+ },
+ "pFullBTKhi": {
+  "value": "0.073",
+  "src": "results/phase4_pythia_summary.json:arms.BatchTopK.full_absorption.ci[1]"
+ },
+ "pFvuBTK": {
+  "value": "0.0720",
+  "src": "results/phase4_pythia_summary.json:arms.BatchTopK.fvu.mean"
+ },
+ "pFvuBTKlo": {
+  "value": "0.0718",
+  "src": "results/phase4_pythia_summary.json:arms.BatchTopK.fvu.ci[0]"
+ },
+ "pFvuBTKhi": {
+  "value": "0.0722",
+  "src": "results/phase4_pythia_summary.json:arms.BatchTopK.fvu.ci[1]"
+ },
+ "pCeBTK": {
+  "value": "0.919",
+  "src": "results/phase4_pythia_summary.json:arms.BatchTopK.ce_recovered.mean"
+ },
+ "pCeBTKlo": {
+  "value": "0.912",
+  "src": "results/phase4_pythia_summary.json:arms.BatchTopK.ce_recovered.ci[0]"
+ },
+ "pCeBTKhi": {
+  "value": "0.925",
+  "src": "results/phase4_pythia_summary.json:arms.BatchTopK.ce_recovered.ci[1]"
+ },
+ "pLzeroBTK": {
+  "value": "33.5",
+  "src": "results/phase4_pythia_summary.json:arms.BatchTopK.l0.mean"
+ },
+ "pLzeroBTKlo": {
+  "value": "33.3",
+  "src": "results/phase4_pythia_summary.json:arms.BatchTopK.l0.ci[0]"
+ },
+ "pLzeroBTKhi": {
+  "value": "33.6",
+  "src": "results/phase4_pythia_summary.json:arms.BatchTopK.l0.ci[1]"
+ },
+ "pDeadBTK": {
+  "value": "0.000",
+  "src": "results/phase4_pythia_summary.json:arms.BatchTopK.dead.mean"
+ },
+ "pDeadBTKlo": {
+  "value": "0.000",
+  "src": "results/phase4_pythia_summary.json:arms.BatchTopK.dead.ci[0]"
+ },
+ "pDeadBTKhi": {
+  "value": "0.000",
+  "src": "results/phase4_pythia_summary.json:arms.BatchTopK.dead.ci[1]"
+ },
+ "pMaxcosBTK": {
+  "value": "0.171",
+  "src": "results/phase4_pythia_summary.json:arms.BatchTopK.mean_max_abs_cos.mean"
+ },
+ "pSdBTK": {
+  "value": "0.029",
+  "src": "results/phase4_pythia_summary.json:arms.BatchTopK.absorption.sd"
+ },
+ "pAbsCoDI": {
+  "value": "0.033",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI.absorption.mean"
+ },
+ "pAbsCoDIlo": {
+  "value": "0.020",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI.absorption.ci[0]"
+ },
+ "pAbsCoDIhi": {
+  "value": "0.047",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI.absorption.ci[1]"
+ },
+ "pFullCoDI": {
+  "value": "0.060",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI.full_absorption.mean"
+ },
+ "pFullCoDIlo": {
+  "value": "0.052",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI.full_absorption.ci[0]"
+ },
+ "pFullCoDIhi": {
+  "value": "0.068",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI.full_absorption.ci[1]"
+ },
+ "pFvuCoDI": {
+  "value": "0.0819",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI.fvu.mean"
+ },
+ "pFvuCoDIlo": {
+  "value": "0.0817",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI.fvu.ci[0]"
+ },
+ "pFvuCoDIhi": {
+  "value": "0.0821",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI.fvu.ci[1]"
+ },
+ "pCeCoDI": {
+  "value": "0.903",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI.ce_recovered.mean"
+ },
+ "pCeCoDIlo": {
+  "value": "0.902",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI.ce_recovered.ci[0]"
+ },
+ "pCeCoDIhi": {
+  "value": "0.905",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI.ce_recovered.ci[1]"
+ },
+ "pLzeroCoDI": {
+  "value": "33.1",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI.l0.mean"
+ },
+ "pLzeroCoDIlo": {
+  "value": "33.0",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI.l0.ci[0]"
+ },
+ "pLzeroCoDIhi": {
+  "value": "33.2",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI.l0.ci[1]"
+ },
+ "pDeadCoDI": {
+  "value": "0.016",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI.dead.mean"
+ },
+ "pDeadCoDIlo": {
+  "value": "0.014",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI.dead.ci[0]"
+ },
+ "pDeadCoDIhi": {
+  "value": "0.018",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI.dead.ci[1]"
+ },
+ "pMaxcosCoDI": {
+  "value": "0.185",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI.mean_max_abs_cos.mean"
+ },
+ "pSdCoDI": {
+  "value": "0.018",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI.absorption.sd"
+ },
+ "pAbsUniM": {
+  "value": "0.047",
+  "src": "results/phase4_pythia_summary.json:arms.UniDI_matched.absorption.mean"
+ },
+ "pAbsUniMlo": {
+  "value": "0.036",
+  "src": "results/phase4_pythia_summary.json:arms.UniDI_matched.absorption.ci[0]"
+ },
+ "pAbsUniMhi": {
+  "value": "0.058",
+  "src": "results/phase4_pythia_summary.json:arms.UniDI_matched.absorption.ci[1]"
+ },
+ "pFullUniM": {
+  "value": "0.064",
+  "src": "results/phase4_pythia_summary.json:arms.UniDI_matched.full_absorption.mean"
+ },
+ "pFullUniMlo": {
+  "value": "0.057",
+  "src": "results/phase4_pythia_summary.json:arms.UniDI_matched.full_absorption.ci[0]"
+ },
+ "pFullUniMhi": {
+  "value": "0.072",
+  "src": "results/phase4_pythia_summary.json:arms.UniDI_matched.full_absorption.ci[1]"
+ },
+ "pFvuUniM": {
+  "value": "0.0852",
+  "src": "results/phase4_pythia_summary.json:arms.UniDI_matched.fvu.mean"
+ },
+ "pFvuUniMlo": {
+  "value": "0.0850",
+  "src": "results/phase4_pythia_summary.json:arms.UniDI_matched.fvu.ci[0]"
+ },
+ "pFvuUniMhi": {
+  "value": "0.0856",
+  "src": "results/phase4_pythia_summary.json:arms.UniDI_matched.fvu.ci[1]"
+ },
+ "pCeUniM": {
+  "value": "0.897",
+  "src": "results/phase4_pythia_summary.json:arms.UniDI_matched.ce_recovered.mean"
+ },
+ "pCeUniMlo": {
+  "value": "0.896",
+  "src": "results/phase4_pythia_summary.json:arms.UniDI_matched.ce_recovered.ci[0]"
+ },
+ "pCeUniMhi": {
+  "value": "0.899",
+  "src": "results/phase4_pythia_summary.json:arms.UniDI_matched.ce_recovered.ci[1]"
+ },
+ "pLzeroUniM": {
+  "value": "33.4",
+  "src": "results/phase4_pythia_summary.json:arms.UniDI_matched.l0.mean"
+ },
+ "pLzeroUniMlo": {
+  "value": "33.3",
+  "src": "results/phase4_pythia_summary.json:arms.UniDI_matched.l0.ci[0]"
+ },
+ "pLzeroUniMhi": {
+  "value": "33.4",
+  "src": "results/phase4_pythia_summary.json:arms.UniDI_matched.l0.ci[1]"
+ },
+ "pDeadUniM": {
+  "value": "0.005",
+  "src": "results/phase4_pythia_summary.json:arms.UniDI_matched.dead.mean"
+ },
+ "pDeadUniMlo": {
+  "value": "0.003",
+  "src": "results/phase4_pythia_summary.json:arms.UniDI_matched.dead.ci[0]"
+ },
+ "pDeadUniMhi": {
+  "value": "0.007",
+  "src": "results/phase4_pythia_summary.json:arms.UniDI_matched.dead.ci[1]"
+ },
+ "pMaxcosUniM": {
+  "value": "0.117",
+  "src": "results/phase4_pythia_summary.json:arms.UniDI_matched.mean_max_abs_cos.mean"
+ },
+ "pSdUniM": {
+  "value": "0.014",
+  "src": "results/phase4_pythia_summary.json:arms.UniDI_matched.absorption.sd"
+ },
+ "pAbsExM": {
+  "value": "0.011",
+  "src": "results/phase4_pythia_summary.json:arms.ExDI_matched.absorption.mean"
+ },
+ "pAbsExMlo": {
+  "value": "0.003",
+  "src": "results/phase4_pythia_summary.json:arms.ExDI_matched.absorption.ci[0]"
+ },
+ "pAbsExMhi": {
+  "value": "0.020",
+  "src": "results/phase4_pythia_summary.json:arms.ExDI_matched.absorption.ci[1]"
+ },
+ "pFullExM": {
+  "value": "0.414",
+  "src": "results/phase4_pythia_summary.json:arms.ExDI_matched.full_absorption.mean"
+ },
+ "pFullExMlo": {
+  "value": "0.381",
+  "src": "results/phase4_pythia_summary.json:arms.ExDI_matched.full_absorption.ci[0]"
+ },
+ "pFullExMhi": {
+  "value": "0.443",
+  "src": "results/phase4_pythia_summary.json:arms.ExDI_matched.full_absorption.ci[1]"
+ },
+ "pFvuExM": {
+  "value": "0.1270",
+  "src": "results/phase4_pythia_summary.json:arms.ExDI_matched.fvu.mean"
+ },
+ "pFvuExMlo": {
+  "value": "0.1257",
+  "src": "results/phase4_pythia_summary.json:arms.ExDI_matched.fvu.ci[0]"
+ },
+ "pFvuExMhi": {
+  "value": "0.1283",
+  "src": "results/phase4_pythia_summary.json:arms.ExDI_matched.fvu.ci[1]"
+ },
+ "pCeExM": {
+  "value": "0.570",
+  "src": "results/phase4_pythia_summary.json:arms.ExDI_matched.ce_recovered.mean"
+ },
+ "pCeExMlo": {
+  "value": "0.560",
+  "src": "results/phase4_pythia_summary.json:arms.ExDI_matched.ce_recovered.ci[0]"
+ },
+ "pCeExMhi": {
+  "value": "0.579",
+  "src": "results/phase4_pythia_summary.json:arms.ExDI_matched.ce_recovered.ci[1]"
+ },
+ "pLzeroExM": {
+  "value": "32.2",
+  "src": "results/phase4_pythia_summary.json:arms.ExDI_matched.l0.mean"
+ },
+ "pLzeroExMlo": {
+  "value": "32.0",
+  "src": "results/phase4_pythia_summary.json:arms.ExDI_matched.l0.ci[0]"
+ },
+ "pLzeroExMhi": {
+  "value": "32.4",
+  "src": "results/phase4_pythia_summary.json:arms.ExDI_matched.l0.ci[1]"
+ },
+ "pDeadExM": {
+  "value": "0.331",
+  "src": "results/phase4_pythia_summary.json:arms.ExDI_matched.dead.mean"
+ },
+ "pDeadExMlo": {
+  "value": "0.314",
+  "src": "results/phase4_pythia_summary.json:arms.ExDI_matched.dead.ci[0]"
+ },
+ "pDeadExMhi": {
+  "value": "0.347",
+  "src": "results/phase4_pythia_summary.json:arms.ExDI_matched.dead.ci[1]"
+ },
+ "pMaxcosExM": {
+  "value": "0.772",
+  "src": "results/phase4_pythia_summary.json:arms.ExDI_matched.mean_max_abs_cos.mean"
+ },
+ "pSdExM": {
+  "value": "0.011",
+  "src": "results/phase4_pythia_summary.json:arms.ExDI_matched.absorption.sd"
+ },
+ "pAbsShufG": {
+  "value": "0.045",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_shuffled_gm.absorption.mean"
+ },
+ "pAbsShufGlo": {
+  "value": "0.033",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_shuffled_gm.absorption.ci[0]"
+ },
+ "pAbsShufGhi": {
+  "value": "0.060",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_shuffled_gm.absorption.ci[1]"
+ },
+ "pFullShufG": {
+  "value": "0.062",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_shuffled_gm.full_absorption.mean"
+ },
+ "pFullShufGlo": {
+  "value": "0.053",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_shuffled_gm.full_absorption.ci[0]"
+ },
+ "pFullShufGhi": {
+  "value": "0.071",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_shuffled_gm.full_absorption.ci[1]"
+ },
+ "pFvuShufG": {
+  "value": "0.0857",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_shuffled_gm.fvu.mean"
+ },
+ "pFvuShufGlo": {
+  "value": "0.0855",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_shuffled_gm.fvu.ci[0]"
+ },
+ "pFvuShufGhi": {
+  "value": "0.0860",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_shuffled_gm.fvu.ci[1]"
+ },
+ "pCeShufG": {
+  "value": "0.890",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_shuffled_gm.ce_recovered.mean"
+ },
+ "pCeShufGlo": {
+  "value": "0.881",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_shuffled_gm.ce_recovered.ci[0]"
+ },
+ "pCeShufGhi": {
+  "value": "0.897",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_shuffled_gm.ce_recovered.ci[1]"
+ },
+ "pLzeroShufG": {
+  "value": "33.4",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_shuffled_gm.l0.mean"
+ },
+ "pLzeroShufGlo": {
+  "value": "33.3",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_shuffled_gm.l0.ci[0]"
+ },
+ "pLzeroShufGhi": {
+  "value": "33.4",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_shuffled_gm.l0.ci[1]"
+ },
+ "pDeadShufG": {
+  "value": "0.004",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_shuffled_gm.dead.mean"
+ },
+ "pDeadShufGlo": {
+  "value": "0.003",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_shuffled_gm.dead.ci[0]"
+ },
+ "pDeadShufGhi": {
+  "value": "0.005",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_shuffled_gm.dead.ci[1]"
+ },
+ "pMaxcosShufG": {
+  "value": "0.164",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_shuffled_gm.mean_max_abs_cos.mean"
+ },
+ "pSdShufG": {
+  "value": "0.017",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_shuffled_gm.absorption.sd"
+ },
+ "pAbsFreq": {
+  "value": "0.035",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_freq.absorption.mean"
+ },
+ "pAbsFreqlo": {
+  "value": "0.027",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_freq.absorption.ci[0]"
+ },
+ "pAbsFreqhi": {
+  "value": "0.043",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_freq.absorption.ci[1]"
+ },
+ "pFullFreq": {
+  "value": "0.116",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_freq.full_absorption.mean"
+ },
+ "pFullFreqlo": {
+  "value": "0.099",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_freq.full_absorption.ci[0]"
+ },
+ "pFullFreqhi": {
+  "value": "0.133",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_freq.full_absorption.ci[1]"
+ },
+ "pFvuFreq": {
+  "value": "0.1078",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_freq.fvu.mean"
+ },
+ "pFvuFreqlo": {
+  "value": "0.1068",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_freq.fvu.ci[0]"
+ },
+ "pFvuFreqhi": {
+  "value": "0.1087",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_freq.fvu.ci[1]"
+ },
+ "pCeFreq": {
+  "value": "0.802",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_freq.ce_recovered.mean"
+ },
+ "pCeFreqlo": {
+  "value": "0.786",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_freq.ce_recovered.ci[0]"
+ },
+ "pCeFreqhi": {
+  "value": "0.816",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_freq.ce_recovered.ci[1]"
+ },
+ "pLzeroFreq": {
+  "value": "32.7",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_freq.l0.mean"
+ },
+ "pLzeroFreqlo": {
+  "value": "32.5",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_freq.l0.ci[0]"
+ },
+ "pLzeroFreqhi": {
+  "value": "32.8",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_freq.l0.ci[1]"
+ },
+ "pDeadFreq": {
+  "value": "0.390",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_freq.dead.mean"
+ },
+ "pDeadFreqlo": {
+  "value": "0.323",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_freq.dead.ci[0]"
+ },
+ "pDeadFreqhi": {
+  "value": "0.436",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_freq.dead.ci[1]"
+ },
+ "pMaxcosFreq": {
+  "value": "0.398",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_freq.mean_max_abs_cos.mean"
+ },
+ "pSdFreq": {
+  "value": "0.011",
+  "src": "results/phase4_pythia_summary.json:arms.CoDI_freq.absorption.sd"
+ },
+ "pAbsOrt": {
+  "value": "0.058",
+  "src": "results/phase4_pythia_summary.json:arms.OrtSAE.absorption.mean"
+ },
+ "pAbsOrtlo": {
+  "value": "0.035",
+  "src": "results/phase4_pythia_summary.json:arms.OrtSAE.absorption.ci[0]"
+ },
+ "pAbsOrthi": {
+  "value": "0.084",
+  "src": "results/phase4_pythia_summary.json:arms.OrtSAE.absorption.ci[1]"
+ },
+ "pFullOrt": {
+  "value": "0.072",
+  "src": "results/phase4_pythia_summary.json:arms.OrtSAE.full_absorption.mean"
+ },
+ "pFullOrtlo": {
+  "value": "0.058",
+  "src": "results/phase4_pythia_summary.json:arms.OrtSAE.full_absorption.ci[0]"
+ },
+ "pFullOrthi": {
+  "value": "0.085",
+  "src": "results/phase4_pythia_summary.json:arms.OrtSAE.full_absorption.ci[1]"
+ },
+ "pFvuOrt": {
+  "value": "0.0779",
+  "src": "results/phase4_pythia_summary.json:arms.OrtSAE.fvu.mean"
+ },
+ "pFvuOrtlo": {
+  "value": "0.0778",
+  "src": "results/phase4_pythia_summary.json:arms.OrtSAE.fvu.ci[0]"
+ },
+ "pFvuOrthi": {
+  "value": "0.0780",
+  "src": "results/phase4_pythia_summary.json:arms.OrtSAE.fvu.ci[1]"
+ },
+ "pCeOrt": {
+  "value": "0.914",
+  "src": "results/phase4_pythia_summary.json:arms.OrtSAE.ce_recovered.mean"
+ },
+ "pCeOrtlo": {
+  "value": "0.912",
+  "src": "results/phase4_pythia_summary.json:arms.OrtSAE.ce_recovered.ci[0]"
+ },
+ "pCeOrthi": {
+  "value": "0.916",
+  "src": "results/phase4_pythia_summary.json:arms.OrtSAE.ce_recovered.ci[1]"
+ },
+ "pLzeroOrt": {
+  "value": "33.4",
+  "src": "results/phase4_pythia_summary.json:arms.OrtSAE.l0.mean"
+ },
+ "pLzeroOrtlo": {
+  "value": "33.2",
+  "src": "results/phase4_pythia_summary.json:arms.OrtSAE.l0.ci[0]"
+ },
+ "pLzeroOrthi": {
+  "value": "33.5",
+  "src": "results/phase4_pythia_summary.json:arms.OrtSAE.l0.ci[1]"
+ },
+ "pDeadOrt": {
+  "value": "0.000",
+  "src": "results/phase4_pythia_summary.json:arms.OrtSAE.dead.mean"
+ },
+ "pDeadOrtlo": {
+  "value": "0.000",
+  "src": "results/phase4_pythia_summary.json:arms.OrtSAE.dead.ci[0]"
+ },
+ "pDeadOrthi": {
+  "value": "0.000",
+  "src": "results/phase4_pythia_summary.json:arms.OrtSAE.dead.ci[1]"
+ },
+ "pMaxcosOrt": {
+  "value": "0.143",
+  "src": "results/phase4_pythia_summary.json:arms.OrtSAE.mean_max_abs_cos.mean"
+ },
+ "pSdOrt": {
+  "value": "0.033",
+  "src": "results/phase4_pythia_summary.json:arms.OrtSAE.absorption.sd"
+ },
+ "pAbsCtr": {
+  "value": "0.039",
+  "src": "results/phase4_pythia_summary.json:arms.C2R.absorption.mean"
+ },
+ "pAbsCtrlo": {
+  "value": "0.025",
+  "src": "results/phase4_pythia_summary.json:arms.C2R.absorption.ci[0]"
+ },
+ "pAbsCtrhi": {
+  "value": "0.060",
+  "src": "results/phase4_pythia_summary.json:arms.C2R.absorption.ci[1]"
+ },
+ "pFullCtr": {
+  "value": "0.056",
+  "src": "results/phase4_pythia_summary.json:arms.C2R.full_absorption.mean"
+ },
+ "pFullCtrlo": {
+  "value": "0.045",
+  "src": "results/phase4_pythia_summary.json:arms.C2R.full_absorption.ci[0]"
+ },
+ "pFullCtrhi": {
+  "value": "0.068",
+  "src": "results/phase4_pythia_summary.json:arms.C2R.full_absorption.ci[1]"
+ },
+ "pFvuCtr": {
+  "value": "0.0779",
+  "src": "results/phase4_pythia_summary.json:arms.C2R.fvu.mean"
+ },
+ "pFvuCtrlo": {
+  "value": "0.0776",
+  "src": "results/phase4_pythia_summary.json:arms.C2R.fvu.ci[0]"
+ },
+ "pFvuCtrhi": {
+  "value": "0.0782",
+  "src": "results/phase4_pythia_summary.json:arms.C2R.fvu.ci[1]"
+ },
+ "pCeCtr": {
+  "value": "0.908",
+  "src": "results/phase4_pythia_summary.json:arms.C2R.ce_recovered.mean"
+ },
+ "pCeCtrlo": {
+  "value": "0.906",
+  "src": "results/phase4_pythia_summary.json:arms.C2R.ce_recovered.ci[0]"
+ },
+ "pCeCtrhi": {
+  "value": "0.911",
+  "src": "results/phase4_pythia_summary.json:arms.C2R.ce_recovered.ci[1]"
+ },
+ "pLzeroCtr": {
+  "value": "33.4",
+  "src": "results/phase4_pythia_summary.json:arms.C2R.l0.mean"
+ },
+ "pLzeroCtrlo": {
+  "value": "33.4",
+  "src": "results/phase4_pythia_summary.json:arms.C2R.l0.ci[0]"
+ },
+ "pLzeroCtrhi": {
+  "value": "33.5",
+  "src": "results/phase4_pythia_summary.json:arms.C2R.l0.ci[1]"
+ },
+ "pDeadCtr": {
+  "value": "0.006",
+  "src": "results/phase4_pythia_summary.json:arms.C2R.dead.mean"
+ },
+ "pDeadCtrlo": {
+  "value": "0.006",
+  "src": "results/phase4_pythia_summary.json:arms.C2R.dead.ci[0]"
+ },
+ "pDeadCtrhi": {
+  "value": "0.007",
+  "src": "results/phase4_pythia_summary.json:arms.C2R.dead.ci[1]"
+ },
+ "pMaxcosCtr": {
+  "value": "0.140",
+  "src": "results/phase4_pythia_summary.json:arms.C2R.mean_max_abs_cos.mean"
+ },
+ "pSdCtr": {
+  "value": "0.024",
+  "src": "results/phase4_pythia_summary.json:arms.C2R.absorption.sd"
+ },
+ "pdAbsBTK": {
+  "value": "\\ensuremath{-}0.014",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.BatchTopK.diff"
+ },
+ "pdAbsBTKlo": {
+  "value": "\\ensuremath{-}0.039",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.BatchTopK.ci[0]"
+ },
+ "pdAbsBTKhi": {
+  "value": "+0.011",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.BatchTopK.ci[1]"
+ },
+ "pdAbsBTKn": {
+  "value": "4",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.BatchTopK.n_codi_lower"
+ },
+ "pdAbsBTKholm": {
+  "value": "0.625",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.BatchTopK.holm_wilcoxon"
+ },
+ "pdAbsBTKholmT": {
+  "value": "0.826",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.BatchTopK.holm_ttest"
+ },
+ "pdFullBTK": {
+  "value": "+0.002",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.BatchTopK.diff"
+ },
+ "pdFullBTKlo": {
+  "value": "\\ensuremath{-}0.009",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.BatchTopK.ci[0]"
+ },
+ "pdFullBTKhi": {
+  "value": "+0.011",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.BatchTopK.ci[1]"
+ },
+ "pdFullBTKn": {
+  "value": "2",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.BatchTopK.n_codi_lower"
+ },
+ "pdFullBTKholm": {
+  "value": "0.875",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.BatchTopK.holm_wilcoxon"
+ },
+ "pdFullBTKholmT": {
+  "value": "0.819",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.BatchTopK.holm_ttest"
+ },
+ "pdFvuBTK": {
+  "value": "+0.0099",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.BatchTopK.diff"
+ },
+ "pdFvuBTKlo": {
+  "value": "+0.0098",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.BatchTopK.ci[0]"
+ },
+ "pdFvuBTKhi": {
+  "value": "+0.0101",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.BatchTopK.ci[1]"
+ },
+ "pdFvuBTKn": {
+  "value": "0",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.BatchTopK.n_codi_lower"
+ },
+ "pdFvuBTKholm": {
+  "value": "0.188",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.BatchTopK.holm_wilcoxon"
+ },
+ "pdFvuBTKholmT": {
+  "value": "1.7e-07",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.BatchTopK.holm_ttest"
+ },
+ "pdCeBTK": {
+  "value": "\\ensuremath{-}0.016",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.BatchTopK.diff"
+ },
+ "pdCeBTKlo": {
+  "value": "\\ensuremath{-}0.021",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.BatchTopK.ci[0]"
+ },
+ "pdCeBTKhi": {
+  "value": "\\ensuremath{-}0.010",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.BatchTopK.ci[1]"
+ },
+ "pdCeBTKn": {
+  "value": "5",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.BatchTopK.n_codi_lower"
+ },
+ "pdCeBTKholm": {
+  "value": "0.188",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.BatchTopK.holm_wilcoxon"
+ },
+ "pdCeBTKholmT": {
+  "value": "0.018",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.BatchTopK.holm_ttest"
+ },
+ "pdDeadBTK": {
+  "value": "+0.016",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.BatchTopK.diff"
+ },
+ "pdDeadBTKlo": {
+  "value": "+0.014",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.BatchTopK.ci[0]"
+ },
+ "pdDeadBTKhi": {
+  "value": "+0.018",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.BatchTopK.ci[1]"
+ },
+ "pdDeadBTKn": {
+  "value": "0",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.BatchTopK.n_codi_lower"
+ },
+ "pdDeadBTKholm": {
+  "value": "0.188",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.BatchTopK.holm_wilcoxon"
+ },
+ "pdDeadBTKholmT": {
+  "value": "8.0e-04",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.BatchTopK.holm_ttest"
+ },
+ "pdAbsUniM": {
+  "value": "\\ensuremath{-}0.015",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.UniDI_matched.diff"
+ },
+ "pdAbsUniMlo": {
+  "value": "\\ensuremath{-}0.035",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.UniDI_matched.ci[0]"
+ },
+ "pdAbsUniMhi": {
+  "value": "+0.006",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.UniDI_matched.ci[1]"
+ },
+ "pdAbsUniMn": {
+  "value": "3",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.UniDI_matched.n_codi_lower"
+ },
+ "pdAbsUniMholm": {
+  "value": "1.000",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.UniDI_matched.holm_wilcoxon"
+ },
+ "pdAbsUniMholmT": {
+  "value": "0.879",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.UniDI_matched.holm_ttest"
+ },
+ "pdFullUniM": {
+  "value": "\\ensuremath{-}0.004",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.UniDI_matched.diff"
+ },
+ "pdFullUniMlo": {
+  "value": "\\ensuremath{-}0.018",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.UniDI_matched.ci[0]"
+ },
+ "pdFullUniMhi": {
+  "value": "+0.007",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.UniDI_matched.ci[1]"
+ },
+ "pdFullUniMn": {
+  "value": "2",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.UniDI_matched.n_codi_lower"
+ },
+ "pdFullUniMholm": {
+  "value": "1.000",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.UniDI_matched.holm_wilcoxon"
+ },
+ "pdFullUniMholmT": {
+  "value": "1.000",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.UniDI_matched.holm_ttest"
+ },
+ "pdFvuUniM": {
+  "value": "\\ensuremath{-}0.0033",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.UniDI_matched.diff"
+ },
+ "pdFvuUniMlo": {
+  "value": "\\ensuremath{-}0.0036",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.UniDI_matched.ci[0]"
+ },
+ "pdFvuUniMhi": {
+  "value": "\\ensuremath{-}0.0030",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.UniDI_matched.ci[1]"
+ },
+ "pdFvuUniMn": {
+  "value": "5",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.UniDI_matched.n_codi_lower"
+ },
+ "pdFvuUniMholm": {
+  "value": "0.250",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.UniDI_matched.holm_wilcoxon"
+ },
+ "pdFvuUniMholmT": {
+  "value": "3.5e-05",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.UniDI_matched.holm_ttest"
+ },
+ "pdCeUniM": {
+  "value": "+0.006",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.UniDI_matched.diff"
+ },
+ "pdCeUniMlo": {
+  "value": "+0.003",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.UniDI_matched.ci[0]"
+ },
+ "pdCeUniMhi": {
+  "value": "+0.009",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.UniDI_matched.ci[1]"
+ },
+ "pdCeUniMn": {
+  "value": "0",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.UniDI_matched.n_codi_lower"
+ },
+ "pdCeUniMholm": {
+  "value": "0.250",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.UniDI_matched.holm_wilcoxon"
+ },
+ "pdCeUniMholmT": {
+  "value": "0.061",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.UniDI_matched.holm_ttest"
+ },
+ "pdDeadUniM": {
+  "value": "+0.011",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.UniDI_matched.diff"
+ },
+ "pdDeadUniMlo": {
+  "value": "+0.009",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.UniDI_matched.ci[0]"
+ },
+ "pdDeadUniMhi": {
+  "value": "+0.013",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.UniDI_matched.ci[1]"
+ },
+ "pdDeadUniMn": {
+  "value": "0",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.UniDI_matched.n_codi_lower"
+ },
+ "pdDeadUniMholm": {
+  "value": "0.250",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.UniDI_matched.holm_wilcoxon"
+ },
+ "pdDeadUniMholmT": {
+  "value": "0.001",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.UniDI_matched.holm_ttest"
+ },
+ "pdAbsExM": {
+  "value": "+0.021",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.ExDI_matched.diff"
+ },
+ "pdAbsExMlo": {
+  "value": "+0.011",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.ExDI_matched.ci[0]"
+ },
+ "pdAbsExMhi": {
+  "value": "+0.032",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.ExDI_matched.ci[1]"
+ },
+ "pdAbsExMn": {
+  "value": "0",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.ExDI_matched.n_codi_lower"
+ },
+ "pdAbsExMholm": {
+  "value": "0.250",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.ExDI_matched.holm_wilcoxon"
+ },
+ "pdAbsExMholmT": {
+  "value": "0.105",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.ExDI_matched.holm_ttest"
+ },
+ "pdFullExM": {
+  "value": "\\ensuremath{-}0.354",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.ExDI_matched.diff"
+ },
+ "pdFullExMlo": {
+  "value": "\\ensuremath{-}0.386",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.ExDI_matched.ci[0]"
+ },
+ "pdFullExMhi": {
+  "value": "\\ensuremath{-}0.318",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.ExDI_matched.ci[1]"
+ },
+ "pdFullExMn": {
+  "value": "5",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.ExDI_matched.n_codi_lower"
+ },
+ "pdFullExMholm": {
+  "value": "0.250",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.ExDI_matched.holm_wilcoxon"
+ },
+ "pdFullExMholmT": {
+  "value": "2.1e-04",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.ExDI_matched.holm_ttest"
+ },
+ "pdFvuExM": {
+  "value": "\\ensuremath{-}0.0451",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.ExDI_matched.diff"
+ },
+ "pdFvuExMlo": {
+  "value": "\\ensuremath{-}0.0463",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.ExDI_matched.ci[0]"
+ },
+ "pdFvuExMhi": {
+  "value": "\\ensuremath{-}0.0438",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.ExDI_matched.ci[1]"
+ },
+ "pdFvuExMn": {
+  "value": "5",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.ExDI_matched.n_codi_lower"
+ },
+ "pdFvuExMholm": {
+  "value": "0.250",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.ExDI_matched.holm_wilcoxon"
+ },
+ "pdFvuExMholmT": {
+  "value": "1.6e-06",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.ExDI_matched.holm_ttest"
+ },
+ "pdCeExM": {
+  "value": "+0.333",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.ExDI_matched.diff"
+ },
+ "pdCeExMlo": {
+  "value": "+0.324",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.ExDI_matched.ci[0]"
+ },
+ "pdCeExMhi": {
+  "value": "+0.345",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.ExDI_matched.ci[1]"
+ },
+ "pdCeExMn": {
+  "value": "0",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.ExDI_matched.n_codi_lower"
+ },
+ "pdCeExMholm": {
+  "value": "0.250",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.ExDI_matched.holm_wilcoxon"
+ },
+ "pdCeExMholmT": {
+  "value": "3.0e-06",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.ExDI_matched.holm_ttest"
+ },
+ "pdDeadExM": {
+  "value": "\\ensuremath{-}0.315",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.ExDI_matched.diff"
+ },
+ "pdDeadExMlo": {
+  "value": "\\ensuremath{-}0.332",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.ExDI_matched.ci[0]"
+ },
+ "pdDeadExMhi": {
+  "value": "\\ensuremath{-}0.296",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.ExDI_matched.ci[1]"
+ },
+ "pdDeadExMn": {
+  "value": "5",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.ExDI_matched.n_codi_lower"
+ },
+ "pdDeadExMholm": {
+  "value": "0.250",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.ExDI_matched.holm_wilcoxon"
+ },
+ "pdDeadExMholmT": {
+  "value": "2.8e-05",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.ExDI_matched.holm_ttest"
+ },
+ "pdAbsShufG": {
+  "value": "\\ensuremath{-}0.012",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.CoDI_shuffled_gm.diff"
+ },
+ "pdAbsShufGlo": {
+  "value": "\\ensuremath{-}0.034",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.CoDI_shuffled_gm.ci[0]"
+ },
+ "pdAbsShufGhi": {
+  "value": "+0.009",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.CoDI_shuffled_gm.ci[1]"
+ },
+ "pdAbsShufGn": {
+  "value": "3",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.CoDI_shuffled_gm.n_codi_lower"
+ },
+ "pdAbsShufGholm": {
+  "value": "1.000",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.CoDI_shuffled_gm.holm_wilcoxon"
+ },
+ "pdAbsShufGholmT": {
+  "value": "0.879",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.CoDI_shuffled_gm.holm_ttest"
+ },
+ "pdFullShufG": {
+  "value": "\\ensuremath{-}0.002",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.CoDI_shuffled_gm.diff"
+ },
+ "pdFullShufGlo": {
+  "value": "\\ensuremath{-}0.014",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.CoDI_shuffled_gm.ci[0]"
+ },
+ "pdFullShufGhi": {
+  "value": "+0.010",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.CoDI_shuffled_gm.ci[1]"
+ },
+ "pdFullShufGn": {
+  "value": "2",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.CoDI_shuffled_gm.n_codi_lower"
+ },
+ "pdFullShufGholm": {
+  "value": "1.000",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.CoDI_shuffled_gm.holm_wilcoxon"
+ },
+ "pdFullShufGholmT": {
+  "value": "1.000",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.CoDI_shuffled_gm.holm_ttest"
+ },
+ "pdFvuShufG": {
+  "value": "\\ensuremath{-}0.0038",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.CoDI_shuffled_gm.diff"
+ },
+ "pdFvuShufGlo": {
+  "value": "\\ensuremath{-}0.0040",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.CoDI_shuffled_gm.ci[0]"
+ },
+ "pdFvuShufGhi": {
+  "value": "\\ensuremath{-}0.0037",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.CoDI_shuffled_gm.ci[1]"
+ },
+ "pdFvuShufGn": {
+  "value": "5",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.CoDI_shuffled_gm.n_codi_lower"
+ },
+ "pdFvuShufGholm": {
+  "value": "0.250",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.CoDI_shuffled_gm.holm_wilcoxon"
+ },
+ "pdFvuShufGholmT": {
+  "value": "3.4e-06",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.CoDI_shuffled_gm.holm_ttest"
+ },
+ "pdCeShufG": {
+  "value": "+0.013",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.CoDI_shuffled_gm.diff"
+ },
+ "pdCeShufGlo": {
+  "value": "+0.005",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.CoDI_shuffled_gm.ci[0]"
+ },
+ "pdCeShufGhi": {
+  "value": "+0.023",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.CoDI_shuffled_gm.ci[1]"
+ },
+ "pdCeShufGn": {
+  "value": "0",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.CoDI_shuffled_gm.n_codi_lower"
+ },
+ "pdCeShufGholm": {
+  "value": "0.250",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.CoDI_shuffled_gm.holm_wilcoxon"
+ },
+ "pdCeShufGholmT": {
+  "value": "0.061",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.CoDI_shuffled_gm.holm_ttest"
+ },
+ "pdDeadShufG": {
+  "value": "+0.012",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.CoDI_shuffled_gm.diff"
+ },
+ "pdDeadShufGlo": {
+  "value": "+0.009",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.CoDI_shuffled_gm.ci[0]"
+ },
+ "pdDeadShufGhi": {
+  "value": "+0.015",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.CoDI_shuffled_gm.ci[1]"
+ },
+ "pdDeadShufGn": {
+  "value": "0",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.CoDI_shuffled_gm.n_codi_lower"
+ },
+ "pdDeadShufGholm": {
+  "value": "0.250",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.CoDI_shuffled_gm.holm_wilcoxon"
+ },
+ "pdDeadShufGholmT": {
+  "value": "0.002",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.CoDI_shuffled_gm.holm_ttest"
+ },
+ "pdAbsFreq": {
+  "value": "\\ensuremath{-}0.003",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.CoDI_freq.diff"
+ },
+ "pdAbsFreqlo": {
+  "value": "\\ensuremath{-}0.022",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.CoDI_freq.ci[0]"
+ },
+ "pdAbsFreqhi": {
+  "value": "+0.019",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.CoDI_freq.ci[1]"
+ },
+ "pdAbsFreqn": {
+  "value": "3",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.CoDI_freq.n_codi_lower"
+ },
+ "pdAbsFreqholm": {
+  "value": "1.000",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.CoDI_freq.holm_wilcoxon"
+ },
+ "pdAbsFreqholmT": {
+  "value": "0.879",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.CoDI_freq.holm_ttest"
+ },
+ "pdFullFreq": {
+  "value": "\\ensuremath{-}0.056",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.CoDI_freq.diff"
+ },
+ "pdFullFreqlo": {
+  "value": "\\ensuremath{-}0.073",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.CoDI_freq.ci[0]"
+ },
+ "pdFullFreqhi": {
+  "value": "\\ensuremath{-}0.034",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.CoDI_freq.ci[1]"
+ },
+ "pdFullFreqn": {
+  "value": "5",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.CoDI_freq.n_codi_lower"
+ },
+ "pdFullFreqholm": {
+  "value": "0.250",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.CoDI_freq.holm_wilcoxon"
+ },
+ "pdFullFreqholmT": {
+  "value": "0.021",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.CoDI_freq.holm_ttest"
+ },
+ "pdFvuFreq": {
+  "value": "\\ensuremath{-}0.0259",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.CoDI_freq.diff"
+ },
+ "pdFvuFreqlo": {
+  "value": "\\ensuremath{-}0.0269",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.CoDI_freq.ci[0]"
+ },
+ "pdFvuFreqhi": {
+  "value": "\\ensuremath{-}0.0247",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.CoDI_freq.ci[1]"
+ },
+ "pdFvuFreqn": {
+  "value": "5",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.CoDI_freq.n_codi_lower"
+ },
+ "pdFvuFreqholm": {
+  "value": "0.250",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.CoDI_freq.holm_wilcoxon"
+ },
+ "pdFvuFreqholmT": {
+  "value": "3.8e-06",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.CoDI_freq.holm_ttest"
+ },
+ "pdCeFreq": {
+  "value": "+0.101",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.CoDI_freq.diff"
+ },
+ "pdCeFreqlo": {
+  "value": "+0.088",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.CoDI_freq.ci[0]"
+ },
+ "pdCeFreqhi": {
+  "value": "+0.119",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.CoDI_freq.ci[1]"
+ },
+ "pdCeFreqn": {
+  "value": "0",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.CoDI_freq.n_codi_lower"
+ },
+ "pdCeFreqholm": {
+  "value": "0.250",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.CoDI_freq.holm_wilcoxon"
+ },
+ "pdCeFreqholmT": {
+  "value": "9.6e-04",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.CoDI_freq.holm_ttest"
+ },
+ "pdDeadFreq": {
+  "value": "\\ensuremath{-}0.374",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.CoDI_freq.diff"
+ },
+ "pdDeadFreqlo": {
+  "value": "\\ensuremath{-}0.418",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.CoDI_freq.ci[0]"
+ },
+ "pdDeadFreqhi": {
+  "value": "\\ensuremath{-}0.307",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.CoDI_freq.ci[1]"
+ },
+ "pdDeadFreqn": {
+  "value": "5",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.CoDI_freq.n_codi_lower"
+ },
+ "pdDeadFreqholm": {
+  "value": "0.250",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.CoDI_freq.holm_wilcoxon"
+ },
+ "pdDeadFreqholmT": {
+  "value": "0.001",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.CoDI_freq.holm_ttest"
+ },
+ "pdAbsOrt": {
+  "value": "\\ensuremath{-}0.026",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.OrtSAE.diff"
+ },
+ "pdAbsOrtlo": {
+  "value": "\\ensuremath{-}0.052",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.OrtSAE.ci[0]"
+ },
+ "pdAbsOrthi": {
+  "value": "\\ensuremath{-}0.001",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.OrtSAE.ci[1]"
+ },
+ "pdAbsOrtn": {
+  "value": "4",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.OrtSAE.n_codi_lower"
+ },
+ "pdAbsOrtholm": {
+  "value": "0.562",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.OrtSAE.holm_wilcoxon"
+ },
+ "pdAbsOrtholmT": {
+  "value": "0.464",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.OrtSAE.holm_ttest"
+ },
+ "pdFullOrt": {
+  "value": "\\ensuremath{-}0.012",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.OrtSAE.diff"
+ },
+ "pdFullOrtlo": {
+  "value": "\\ensuremath{-}0.022",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.OrtSAE.ci[0]"
+ },
+ "pdFullOrthi": {
+  "value": "\\ensuremath{-}0.001",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.OrtSAE.ci[1]"
+ },
+ "pdFullOrtn": {
+  "value": "4",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.OrtSAE.n_codi_lower"
+ },
+ "pdFullOrtholm": {
+  "value": "0.562",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.OrtSAE.holm_wilcoxon"
+ },
+ "pdFullOrtholmT": {
+  "value": "0.387",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.OrtSAE.holm_ttest"
+ },
+ "pdFvuOrt": {
+  "value": "+0.0040",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.OrtSAE.diff"
+ },
+ "pdFvuOrtlo": {
+  "value": "+0.0038",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.OrtSAE.ci[0]"
+ },
+ "pdFvuOrthi": {
+  "value": "+0.0042",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.OrtSAE.ci[1]"
+ },
+ "pdFvuOrtn": {
+  "value": "0",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.OrtSAE.n_codi_lower"
+ },
+ "pdFvuOrtholm": {
+  "value": "0.188",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.OrtSAE.holm_wilcoxon"
+ },
+ "pdFvuOrtholmT": {
+  "value": "1.0e-05",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.OrtSAE.holm_ttest"
+ },
+ "pdCeOrt": {
+  "value": "\\ensuremath{-}0.011",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.OrtSAE.diff"
+ },
+ "pdCeOrtlo": {
+  "value": "\\ensuremath{-}0.012",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.OrtSAE.ci[0]"
+ },
+ "pdCeOrthi": {
+  "value": "\\ensuremath{-}0.009",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.OrtSAE.ci[1]"
+ },
+ "pdCeOrtn": {
+  "value": "5",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.OrtSAE.n_codi_lower"
+ },
+ "pdCeOrtholm": {
+  "value": "0.188",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.OrtSAE.holm_wilcoxon"
+ },
+ "pdCeOrtholmT": {
+  "value": "0.002",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.OrtSAE.holm_ttest"
+ },
+ "pdDeadOrt": {
+  "value": "+0.016",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.OrtSAE.diff"
+ },
+ "pdDeadOrtlo": {
+  "value": "+0.014",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.OrtSAE.ci[0]"
+ },
+ "pdDeadOrthi": {
+  "value": "+0.018",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.OrtSAE.ci[1]"
+ },
+ "pdDeadOrtn": {
+  "value": "0",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.OrtSAE.n_codi_lower"
+ },
+ "pdDeadOrtholm": {
+  "value": "0.188",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.OrtSAE.holm_wilcoxon"
+ },
+ "pdDeadOrtholmT": {
+  "value": "8.0e-04",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.OrtSAE.holm_ttest"
+ },
+ "pdAbsCtr": {
+  "value": "\\ensuremath{-}0.007",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.C2R.diff"
+ },
+ "pdAbsCtrlo": {
+  "value": "\\ensuremath{-}0.027",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.C2R.ci[0]"
+ },
+ "pdAbsCtrhi": {
+  "value": "+0.015",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.C2R.ci[1]"
+ },
+ "pdAbsCtrn": {
+  "value": "4",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.C2R.n_codi_lower"
+ },
+ "pdAbsCtrholm": {
+  "value": "0.625",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.C2R.holm_wilcoxon"
+ },
+ "pdAbsCtrholmT": {
+  "value": "0.826",
+  "src": "results/phase4_pythia_summary.json:comparisons.absorption.C2R.holm_ttest"
+ },
+ "pdFullCtr": {
+  "value": "+0.004",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.C2R.diff"
+ },
+ "pdFullCtrlo": {
+  "value": "\\ensuremath{-}0.004",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.C2R.ci[0]"
+ },
+ "pdFullCtrhi": {
+  "value": "+0.012",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.C2R.ci[1]"
+ },
+ "pdFullCtrn": {
+  "value": "1",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.C2R.n_codi_lower"
+ },
+ "pdFullCtrholm": {
+  "value": "0.875",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.C2R.holm_wilcoxon"
+ },
+ "pdFullCtrholmT": {
+  "value": "0.819",
+  "src": "results/phase4_pythia_summary.json:comparisons.full_absorption.C2R.holm_ttest"
+ },
+ "pdFvuCtr": {
+  "value": "+0.0040",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.C2R.diff"
+ },
+ "pdFvuCtrlo": {
+  "value": "+0.0038",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.C2R.ci[0]"
+ },
+ "pdFvuCtrhi": {
+  "value": "+0.0043",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.C2R.ci[1]"
+ },
+ "pdFvuCtrn": {
+  "value": "0",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.C2R.n_codi_lower"
+ },
+ "pdFvuCtrholm": {
+  "value": "0.188",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.C2R.holm_wilcoxon"
+ },
+ "pdFvuCtrholmT": {
+  "value": "1.0e-05",
+  "src": "results/phase4_pythia_summary.json:comparisons.fvu.C2R.holm_ttest"
+ },
+ "pdCeCtr": {
+  "value": "\\ensuremath{-}0.005",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.C2R.diff"
+ },
+ "pdCeCtrlo": {
+  "value": "\\ensuremath{-}0.007",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.C2R.ci[0]"
+ },
+ "pdCeCtrhi": {
+  "value": "\\ensuremath{-}0.003",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.C2R.ci[1]"
+ },
+ "pdCeCtrn": {
+  "value": "5",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.C2R.n_codi_lower"
+ },
+ "pdCeCtrholm": {
+  "value": "0.188",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.C2R.holm_wilcoxon"
+ },
+ "pdCeCtrholmT": {
+  "value": "0.019",
+  "src": "results/phase4_pythia_summary.json:comparisons.ce_recovered.C2R.holm_ttest"
+ },
+ "pdDeadCtr": {
+  "value": "+0.010",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.C2R.diff"
+ },
+ "pdDeadCtrlo": {
+  "value": "+0.007",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.C2R.ci[0]"
+ },
+ "pdDeadCtrhi": {
+  "value": "+0.012",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.C2R.ci[1]"
+ },
+ "pdDeadCtrn": {
+  "value": "0",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.C2R.n_codi_lower"
+ },
+ "pdDeadCtrholm": {
+  "value": "0.188",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.C2R.holm_wilcoxon"
+ },
+ "pdDeadCtrholmT": {
+  "value": "0.002",
+  "src": "results/phase4_pythia_summary.json:comparisons.dead.C2R.holm_ttest"
+ }
+}

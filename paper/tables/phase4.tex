@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Phase~4: Pythia-160M-deduped, layer~8 residual stream, SAEBench first-letter absorption ($m=2048$, $k=32$, 5 test seeds; mean and 95\% bootstrap CI). $\Delta$: paired \codi{} minus arm with paired bootstrap 95\% CI; \emph{lower}: seeds on which \codi{} is lower; Holm $p$: two-sided Wilcoxon, Holm-adjusted within the four Gate-2 controls or within the three reference arms (with $n=5$ the smallest attainable unadjusted $p$ is 0.0625).}
+\label{tab:phase4}
+\setlength{\tabcolsep}{2.6pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrcccrrcrr}
+\toprule
+Arm & $\lambda$ & Absorption & FVU & CE rec. & $L_0$ & Dead & $\Delta$ abs. & lower & Holm $p$ \\
+\midrule
+BatchTopK & 0 & 0.047 {\scriptsize[0.025, 0.070]} & 0.0720 {\scriptsize[0.0718, 0.0722]} & 0.919 {\scriptsize[0.912, 0.925]} & 33.5 & 0.000 & $-$0.014 {\scriptsize[$-$0.039, +0.011]} & 4/5 & 0.625 \\
+CoDI & 530 & 0.033 {\scriptsize[0.020, 0.047]} & 0.0819 {\scriptsize[0.0817, 0.0821]} & 0.903 {\scriptsize[0.902, 0.905]} & 33.1 & 0.016 & -- & -- & -- \\
+UniDI-m & 530 & 0.047 {\scriptsize[0.036, 0.058]} & 0.0852 {\scriptsize[0.0850, 0.0856]} & 0.897 {\scriptsize[0.896, 0.899]} & 33.4 & 0.005 & $-$0.015 {\scriptsize[$-$0.035, +0.006]} & 3/5 & 1.000 \\
+ExDI-m & 530 & 0.011 {\scriptsize[0.003, 0.020]} & 0.1270 {\scriptsize[0.1257, 0.1283]} & 0.570 {\scriptsize[0.560, 0.579]} & 32.2 & 0.331 & +0.021 {\scriptsize[+0.011, +0.032]} & 0/5 & 0.250 \\
+Shuffled-gm & 530 & 0.045 {\scriptsize[0.033, 0.060]} & 0.0857 {\scriptsize[0.0855, 0.0860]} & 0.890 {\scriptsize[0.881, 0.897]} & 33.4 & 0.004 & $-$0.012 {\scriptsize[$-$0.034, +0.009]} & 3/5 & 1.000 \\
+Freq-only & 530 & 0.035 {\scriptsize[0.027, 0.043]} & 0.1078 {\scriptsize[0.1068, 0.1087]} & 0.802 {\scriptsize[0.786, 0.816]} & 32.7 & 0.390 & $-$0.003 {\scriptsize[$-$0.022, +0.019]} & 3/5 & 1.000 \\
+OrtSAE & 1200 & 0.058 {\scriptsize[0.035, 0.084]} & 0.0779 {\scriptsize[0.0778, 0.0780]} & 0.914 {\scriptsize[0.912, 0.916]} & 33.4 & 0.000 & $-$0.026 {\scriptsize[$-$0.052, $-$0.001]} & 4/5 & 0.562 \\
+C$^2$R & 130 & 0.039 {\scriptsize[0.025, 0.060]} & 0.0779 {\scriptsize[0.0776, 0.0782]} & 0.908 {\scriptsize[0.906, 0.911]} & 33.4 & 0.006 & $-$0.007 {\scriptsize[$-$0.027, +0.015]} & 4/5 & 0.625 \\
+\bottomrule
+\end{tabular}}
+\end{table}
